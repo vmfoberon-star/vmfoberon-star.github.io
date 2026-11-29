@@ -165,6 +165,9 @@ body.tvmode .show .home-btn{opacity:0;transition:opacity .3s}body.tvmode .show:h
 .ch-head h3{font-family:var(--cond);font-weight:600;font-size:clamp(1.6rem,3.4vw,2.4rem);text-transform:uppercase;margin:6px 0 0;line-height:1.05}
 .ch-head p{margin:6px 0 0;color:#CFCAC0;max-width:60ch}
 .ch .eps{padding:0}
+html.big body{zoom:1.15}
+.show-res{position:absolute;z-index:6;left:50%;top:calc(env(safe-area-inset-top,0px) + 120px);transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:rgba(13,14,16,.85);border:1px solid var(--amber);border-radius:8px;padding:10px 14px;color:var(--paper);font-size:15px;max-width:92vw}
+.show-res button{all:unset;cursor:pointer;font-family:var(--cond);letter-spacing:.08em;text-transform:uppercase;font-size:13.5px;padding:7px 12px;border-radius:4px;border:1px solid rgba(238,234,226,.4)}.show-res button.go{background:var(--amber);color:#0D0E10;border-color:var(--amber)}
 #vidSec .ch-head h3::before,#phSec .ch-head h3::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.4em;border-radius:50%;background:var(--amber);vertical-align:.12em}
 .route .rt-go{grid-column:2;border:1px solid var(--rule);border-radius:6px;padding:12px 14px;background:#15171a;display:grid;gap:10px}
 .route .rt-go h4{margin:0;font-family:var(--cond);font-weight:600;font-size:1.25rem;text-transform:uppercase;letter-spacing:.03em}
@@ -398,6 +401,7 @@ html.lite .bar{background:var(--ink)}html.lite .show .bg{display:none}html.lite 
   <nav id="yearNav" aria-label="Годы"></nav>
   <a class="lang" href="#gallery" title="Фотогалерея">ФОТО</a>
   <a class="lang" href="#" data-srch title="Поиск по сайту">ПОИСК</a>
+  <a class="lang" href="#" data-fs title="Крупный шрифт">A+</a>
   <a class="lang subtop" href="https://forms.gle/Nj8ZNiajMpERk1y78" target="_blank" rel="noopener" title="Получать новости сайта">НОВОСТИ</a>
   <a class="lang" href="israel/" title="Наш Израиль">ИЗРАИЛЬ</a>
   <a class="lang" id="langLink" href="en/" hreflang="en" lang="en" title="English version">EN</a>
@@ -503,6 +507,7 @@ html.lite .bar{background:var(--ink)}html.lite .show .bg{display:none}html.lite 
     <button id="showClose" aria-label="Закрыть слайд-шоу">×</button>
   </div>
   <div class="show-seek"><span id="showT">0:00</span><input type="range" id="showSeek" min="0" max="0" value="0" step="1" aria-label="Перемотка"><span id="showDur">0:00</span></div>
+  <div class="show-res" id="showRes" hidden><span></span><button class="go" data-res="go"></button><button data-res="no"></button></div>
   <div class="show-end" id="showEnd" hidden><div class="eyebrow">Конец</div><h3 id="showEndTitle"></h3>
     <div class="ctas"><button class="btn solid" id="showAgain">Смотреть ещё раз</button><button class="btn ghost" id="showEndShare" hidden>Поделиться</button></div></div>
   <audio id="showAudio" loop preload="auto"></audio>
@@ -629,7 +634,7 @@ $('#chapters').innerHTML=groups.map(g=>`
 
 // reel
 const reel=$('#reel');let lastFocus=null;
-const RL=/^en/.test(document.documentElement.lang)?{vid:'Video',films:'Films from the trip',all:'▶ Play all films',nf:n=>n+(n==1?' film':' films'),ph:'Photos',phs:'Photos from the trip',show:'▶ Slideshow',np:n=>n+' photos',pl:'Photos of this place',none:'No separate photos or films of this place.',vidOf:'Films:',place:'Place',prev:'← Previous trip',next:'Next trip →',ph1:'photo',vd1:'video',photosN:n=>'▶ Photos · '+n,none2:'Nothing found. Try another word.',found:n=>n+' trips found'}:{vid:'Видео',films:'Фильмы о поездке',all:'▶ Смотреть все фильмы',nf:n=>pl(n,'фильм','фильма','фильмов'),ph:'Фото',phs:'Фотографии',show:'▶ Слайд-шоу',np:n=>n+' фото',pl:'Фото этого места',none:'Отдельных фото и фильмов об этом месте нет.',vidOf:'Фильмы:',place:'Место',prev:'← Предыдущая поездка',next:'Следующая поездка →',ph1:'фото',vd1:'видео',photosN:n=>'▶ Фото · '+n,none2:'Ничего не нашлось. Попробуйте другое слово.',found:n=>'Найдено: '+pl(n,'поездка','поездки','поездок')};
+const RL=/^en/.test(document.documentElement.lang)?{vid:'Video',films:'Films from the trip',all:'▶ Play all films',nf:n=>n+(n==1?' film':' films'),ph:'Photos',phs:'Photos from the trip',show:'▶ Slideshow',np:n=>n+' photos',pl:'Photos of this place',none:'No separate photos or films of this place.',vidOf:'Films:',place:'Place',resQ:(a,b)=>`Continue from photo ${a} of ${b}?`,resGo:'Continue',resNo:'From the start',vidRes:t=>`Continuing from ${t}`,prev:'← Previous trip',next:'Next trip →',ph1:'photo',vd1:'video',photosN:n=>'▶ Photos · '+n,none2:'Nothing found. Try another word.',found:n=>n+' trips found'}:{vid:'Видео',films:'Фильмы о поездке',all:'▶ Смотреть все фильмы',nf:n=>pl(n,'фильм','фильма','фильмов'),ph:'Фото',phs:'Фотографии',show:'▶ Слайд-шоу',np:n=>n+' фото',pl:'Фото этого места',none:'Отдельных фото и фильмов об этом месте нет.',vidOf:'Фильмы:',place:'Место',resQ:(a,b)=>`Продолжить с фото ${a} из ${b}?`,resGo:'Продолжить',resNo:'Сначала',vidRes:t=>`Продолжаем с ${t}`,prev:'← Предыдущая поездка',next:'Следующая поездка →',ph1:'фото',vd1:'видео',photosN:n=>'▶ Фото · '+n,none2:'Ничего не нашлось. Попробуйте другое слово.',found:n=>'Найдено: '+pl(n,'поездка','поездки','поездок')};
 function renderNav(t){const i=TRIPS.indexOf(t),a=TRIPS[i-1],b=TRIPS[i+1],el=$('#reelNav');if(!el)return;
   el.innerHTML=(a?`<button data-slug="${a.slug}"><span class="k">${RL.prev}</span><b>${esc(a.title)}</b><span class="y">${esc(a.year||'')}</span></button>`:'<span></span>')+(b?`<button class="nx" data-slug="${b.slug}"><span class="k">${RL.next}</span><b>${esc(b.title)}</b><span class="y">${esc(b.year||'')}</span></button>`:'<span></span>')}
 async function openTrip(slug){
@@ -685,12 +690,14 @@ async function playEp(slug,i){
   if(player.hidden)ovPush();player.hidden=false;$('#plTrip').textContent=`${pTrip.title} · ${pTrip.year||''}`;$('#plTitle').textContent=`${String(pIdx+1).padStart(2,'0')}. ${e[1]}`;
   $('#plCount').textContent=`${pIdx+1} / ${pTrip.eps.length}`;$('#plPrev').disabled=pIdx===0;$('#plNext').disabled=pIdx===pTrip.eps.length-1;
   $('#plYT').href=`https://www.youtube.com/watch?v=${e[0]}&list=${pTrip.list}`;$('#plClose').focus();
+  let vst=0;try{vst=+(localStorage.getItem('vt:'+e[0])||0)}catch(x){}if(vst<20)vst=0;if(vst)toast(RL.vidRes(fmtT(vst*1000)));
   try{if(plainFrame)throw 0;await loadYT();
-    if(!ytp)ytp=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:e[0],playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,vq:'hd2160'},
-      events:{onStateChange:ev=>{if(ev.data!==0)return;if(TV.on){tvNext();return}if(pTrip&&pIdx<pTrip.eps.length-1)playEp(pTrip.slug,pIdx+1)}}});
-    else ytp.loadVideoById(e[0]);
-  }catch(err){plainFrame=true;$('.pl-box').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${e[0]}?autoplay=1&rel=0&playsinline=1&vq=hd2160" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(e[1])}"></iframe>`}
+    if(!ytp)ytp=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:e[0],playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,vq:'hd2160',start:Math.floor(vst)},
+      events:{onStateChange:ev=>{if(ev.data!==0)return;try{localStorage.removeItem('vt:'+pTrip.eps[pIdx][0])}catch(x){}if(TV.on){tvNext();return}if(pTrip&&pIdx<pTrip.eps.length-1)playEp(pTrip.slug,pIdx+1)}}});
+    else ytp.loadVideoById({videoId:e[0],startSeconds:Math.floor(vst)});
+  }catch(err){plainFrame=true;$('.pl-box').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${e[0]}?autoplay=1&rel=0&playsinline=1&vq=hd2160&start=${Math.floor(vst)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(e[1])}"></iframe>`}
 }
+setInterval(()=>{try{if(player.hidden||!ytp||!ytp.getCurrentTime||!pTrip)return;const id=pTrip.eps[pIdx][0],t=ytp.getCurrentTime(),d=ytp.getDuration();if(!t||!d)return;if(d-t<25)localStorage.removeItem('vt:'+id);else if(t>20)localStorage.setItem('vt:'+id,String(Math.floor(t)))}catch(x){}},5000);
 function closePlayer(fromPop){if(TV.on&&!TV.internal)tvStop();if(player.hidden)return;player.hidden=true;if(fromPop!==true&&!TV.internal)ovPop();try{ytp&&ytp.stopVideo&&ytp.stopVideo()}catch(e){}if(plainFrame)$('.pl-box').innerHTML='<div id="ytp"></div>';}
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-ep]');if(a&&reel.dataset.trip){ev.preventDefault();ev.stopPropagation();playEp(reel.dataset.trip,+a.dataset.ep)}},true);
 $('#plPrev').addEventListener('click',()=>playEp(pTrip.slug,pIdx-1));
@@ -764,6 +771,7 @@ function goSlide(i,instant){
   $('#showCity').textContent=cur[1]; $('#showCap').textContent=cur[2];
   if(sTrip===BEST&&cur[4]&&sPlaying)switchMusic(cur[4]);
   $('#showCount').textContent=`${sIdx+1} / ${n}`;
+  if(sResKey){try{if(sIdx>=n-1)localStorage.removeItem(sResKey);else localStorage.setItem(sResKey,JSON.stringify({i:sIdx,n}))}catch(e){}}
   updSeek();
   const nx=new Image(); nx.src=PHOTOS[sTrip.slides[sList[(sIdx+1)%n]][0]];
   if(sPlaying) schedule();
@@ -784,6 +792,7 @@ async function openGallery(s){document.body.style.cursor='progress';try{await lo
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-gal]');if(!b)return;ev.preventDefault();ev.stopPropagation();openGallery(b.dataset.gal)},true);
 let sOnly=null;
 function startShow(slug,i,ch,only){
+  sResKey=null;
   sTrip=slug==='best'?BEST:slug.startsWith('g:')?galShow(slug.slice(2)):TRIPS.find(x=>x.slug===slug); if(show.hidden)ovPush(); show.hidden=false;showWake();
   i=i||0; sList=[]; sLabel=sTrip.year?`${sTrip.title} · ${sTrip.year}`:sTrip.title; let first=0; sOnly=only||null;
   if(only){sList=only.list.slice();first=0;sLabel=`${sTrip.title} · ${only.name}`;ch=null;}
@@ -796,7 +805,12 @@ function startShow(slug,i,ch,only){
   audio.currentTime=0; audio.volume=0; audio.muted=false; $('#showMute').textContent='♪'; $('#showMute').setAttribute('aria-pressed','false');
   setPlaying(true); audio.play().then(()=>fadeAudio(0.85,1500)).catch(()=>{});
   $('#showPlay').focus();
+  sResKey=(!sOnly&&!TV.on)?'res:'+sTrip.slug+':'+(sCh==null?'':sCh):null;const rb=$('#showRes');rb.hidden=true;clearTimeout(rb._t);
+  if(sResKey&&first===0){let v=null;try{v=JSON.parse(localStorage.getItem(sResKey)||'null')}catch(e){}
+    if(v&&v.n===sList.length&&v.i>2&&v.i<sList.length-1){rb.querySelector('span').textContent=RL.resQ(v.i+1,v.n);rb.querySelector('.go').textContent=RL.resGo;rb.querySelector('[data-res=no]').textContent=RL.resNo;rb.hidden=false;rb._i=v.i;rb._t=setTimeout(()=>rb.hidden=true,12000)}}
 }
+let sResKey=null;
+$('#showRes').addEventListener('click',e=>{const b=e.target.closest('[data-res]');if(!b)return;const rb=$('#showRes');rb.hidden=true;if(b.dataset.res==='go')seekTo(rb._i)});
 function endShow(){if(TV.on){fadeAudio(0,1200);setPlaying(false);setTimeout(tvNext,1300);return}$('#showEndTitle').textContent=sOnly?sOnly.name:sCh!=null?sTrip.chapters[sCh].name:(sTrip.year?`${sTrip.title}, ${sTrip.year}`:sTrip.title);setPlaying(false);fadeAudio(0,1200);$('#showEnd').hidden=false;}
 function closeShow(fromPop){if(TV.on&&!TV.internal)tvStop();const was=!show.hidden;clearTimeout(sTimer);sPlaying=false;audio.pause();show.hidden=true;$('#showEnd').hidden=true;if(was&&fromPop!==true&&!TV.internal)ovPop();}
 document.addEventListener('click',ev=>{
@@ -984,6 +998,10 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('#reelRou
   const p=$('#reelRoute')._pm[+b.dataset.pp];if(!p||!p.photos.length)return;
   if(p.gslug.startsWith('g:')){document.body.style.cursor='progress';try{await loadPhotos(p.gslug)}catch(e){document.body.style.cursor='';return}document.body.style.cursor=''}
   startShow(p.gslug,p.photos[0],null,{list:p.photos,name:p.name})},true);
+// larger text (A+)
+(function(){const H=document.documentElement;const set=v=>{H.classList.toggle('big',v);document.querySelectorAll('[data-fs]').forEach(b=>b.textContent=v?'A−':'A+');try{localStorage.setItem('bigText',v?'1':'0')}catch(e){}};
+  let v=false;try{v=localStorage.getItem('bigText')==='1'}catch(e){}set(v);
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(!b)return;e.preventDefault();set(!H.classList.contains('big'))})})();
 // site search
 const srch=$('#srch');
 const sNorm=x=>String(x||'').toLowerCase().replace(/ё/g,'е');

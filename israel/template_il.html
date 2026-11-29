@@ -82,6 +82,8 @@ img{max-width:100%;display:block}
 .tmap{position:relative;z-index:0;isolation:isolate;height:260px;border-radius:4px;border:1px solid var(--rule);margin:0 0 30px;background:var(--ink-2)}
 .tnav{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:10px 0 60px;border-top:1px solid var(--rule)}.tnav button{all:unset;cursor:pointer;display:grid;gap:3px;border:1px solid var(--rule);border-radius:5px;padding:12px 16px;background:var(--ink-2)}.tnav button:hover{border-color:var(--stone)}.tnav .nx{text-align:right}.tnav .k{font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--stone);font-size:13px}.tnav b{font:italic 600 1.25rem/1.1 var(--serif)}.tnav small{color:var(--muted)}
 .gsub{margin-top:26px}.gsub>h3.gh2{font-family:var(--cond);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-size:1.05rem;margin:0 0 14px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+html.big body{zoom:1.15}
+#ssR{position:absolute;z-index:6;left:50%;top:calc(env(safe-area-inset-top,0px) + 60px);transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:rgba(16,15,13,.88);border:1px solid var(--stone);border-radius:8px;padding:10px 14px;font-size:15px;max-width:92vw}#ssR button{all:unset;cursor:pointer;font-family:var(--cond);letter-spacing:.08em;text-transform:uppercase;font-size:13.5px;padding:7px 12px;border-radius:4px;border:1px solid var(--rule)}#ssR button.go{background:var(--stone);color:var(--ink)}
 .cgroup>h3.gh{font:italic 600 1.7rem/1.1 var(--serif);margin:34px 0 0;color:var(--paper)}
 #srch{position:fixed;inset:0;z-index:70;background:rgba(16,15,13,.97);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 60px}#srch .in{max-width:880px;margin:0 auto;display:grid;gap:16px}
 #srch .top{display:flex;gap:10px}#srch input{flex:1;font:inherit;font-size:1.2rem;padding:12px 16px;border-radius:5px;border:1px solid var(--rule);background:var(--ink-2);color:var(--paper)}#srch input:focus{outline:2px solid var(--stone)}
@@ -146,6 +148,7 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important;tran
   <a class="brand" href="#">Наш Израиль</a>
   <nav aria-label="Разделы"><a href="#trips">Поездки</a><a href="#best">Лучшие фото</a><a href="#mapSec">Карта</a><a href="#concerts">Концерты</a><a href="#" data-srch>Поиск</a><a href="../">Путешествия по миру</a></nav>
   <a class="subtop" href="https://forms.gle/Nj8ZNiajMpERk1y78" target="_blank" rel="noopener" title="Получать новости сайта">НОВОСТИ</a>
+  <a class="subtop" href="#" data-fs title="Крупный шрифт">A+</a>
   <a class="subtop" id="langLink" href="en/" hreflang="en" lang="en" title="English version">EN</a>
 </div></header>
 
@@ -196,7 +199,7 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important;tran
 </div>
 <div id="srch" hidden role="dialog" aria-modal="true" aria-label="Поиск"><div class="in"><div class="top"><input id="srchQ" type="search" placeholder="Место, город, концерт…" autocomplete="off"><button class="x" id="srchX" type="button">✕</button></div><p class="hint" id="srchH">Например: Кейсария, Кинерет, Яффо, Масада</p><div id="srchR" style="display:grid;gap:10px"></div></div></div>
 <div id="lb" hidden role="dialog" aria-label="Фото"><img id="lbI" alt=""><span class="cnt" id="lbN"></span><p id="lbC"></p><button class="nb p" type="button" aria-label="Предыдущее фото">‹</button><button class="nb n" type="button" aria-label="Следующее фото">›</button><button class="nb c" type="button" aria-label="Закрыть">✕</button></div>
-<div id="ss" hidden role="dialog" aria-label="Слайд-шоу"><div class="fr" id="ssF"></div><span class="cnt" id="ssN"></span><p id="ssC"></p><button class="nb c" type="button" id="ssX" aria-label="Закрыть">✕</button>
+<div id="ssR" hidden></div><div id="ss" hidden role="dialog" aria-label="Слайд-шоу"><div class="fr" id="ssF"></div><span class="cnt" id="ssN"></span><p id="ssC"></p><button class="nb c" type="button" id="ssX" aria-label="Закрыть">✕</button>
   <div class="ctl"><button class="nb" type="button" id="ssP" aria-label="Предыдущее">‹</button><button class="nb" type="button" id="ssPl" aria-label="Пауза">❚❚</button><button class="nb" type="button" id="ssNx" aria-label="Следующее">›</button><button class="nb" type="button" id="ssM" aria-label="Музыка">♪</button></div>
   <audio id="ssA" loop preload="none"></audio></div>
 
@@ -204,7 +207,7 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important;tran
 <script>
 const D=__DATA__;
 const NEWS_IL=__NEWS_IL__;
-const IL=/^en/.test(document.documentElement.lang)?{ph:'photo',vd:'video',all:'All years',yrs:'Years',prev:'← Previous',next:'Next →',salon:'Music salon',other:'Other concerts',newT:'New trip',newP:'New photos',newN:n=>n+' updates in the last three weeks',found:n=>n+' found',none:'Nothing found. Try another word.',phN:n=>'▶ Photos · '+n,concert:'Concert',gOther:'With friends',guests:[['The Osipenkos',['g0912','os13','os16','north16','ioan17']],['Alla Korobova',['g1110','g1304','ak14','ak19','ds16']],['Marina Balter',['g1305','mb22','mb24']],['Inna and Lyonya',['lev22','li26','jer1908','gh24','ralli']],['The Tselikmans',['g1104','jer1704']],["A. Matlyuk's family",['ein22']],['Other guests',['drb04','g0910','bur13']]]}:{ph:'фото',vd:'видео',all:'Все годы',yrs:'Годы',prev:'← Предыдущая',next:'Следующая →',salon:'Музыкальный салон',other:'Другие концерты',newT:'Новая поездка',newP:'Новые фото',newN:n=>'Обновления за три недели · '+n,found:n=>'Найдено: '+n,none:'Ничего не нашлось. Попробуйте другое слово.',phN:n=>'▶ Фото · '+n,concert:'Концерт',gOther:'С друзьями',guests:[['Осипенко',['g0912','os13','os16','north16','ioan17']],['Алла Коробова',['g1110','g1304','ak14','ak19','ds16']],['Марина Балтер',['g1305','mb22','mb24']],['Инна и Лёня',['lev22','li26','jer1908','gh24','ralli']],['Целикманы',['g1104','jer1704']],['Семья А. Матлюка',['ein22']],['Другие гости',['drb04','g0910','bur13']]]};
+const IL=/^en/.test(document.documentElement.lang)?{ph:'photo',vd:'video',all:'All years',yrs:'Years',prev:'← Previous',next:'Next →',salon:'Music salon',other:'Other concerts',newT:'New trip',newP:'New photos',newN:n=>n+' updates in the last three weeks',found:n=>n+' found',none:'Nothing found. Try another word.',phN:n=>'▶ Photos · '+n,concert:'Concert',resQ:(a,b)=>`Continue from photo ${a} of ${b}?`,resGo:'Continue',resNo:'From the start',gOther:'With friends',guests:[['The Osipenkos',['g0912','os13','os16','north16','ioan17']],['Alla Korobova',['g1110','g1304','ak14','ak19','ds16']],['Marina Balter',['g1305','mb22','mb24']],['Inna and Lyonya',['lev22','li26','jer1908','gh24','ralli']],['The Tselikmans',['g1104','jer1704']],["A. Matlyuk's family",['ein22']],['Other guests',['drb04','g0910','bur13']]]}:{ph:'фото',vd:'видео',all:'Все годы',yrs:'Годы',prev:'← Предыдущая',next:'Следующая →',salon:'Музыкальный салон',other:'Другие концерты',newT:'Новая поездка',newP:'Новые фото',newN:n=>'Обновления за три недели · '+n,found:n=>'Найдено: '+n,none:'Ничего не нашлось. Попробуйте другое слово.',phN:n=>'▶ Фото · '+n,concert:'Концерт',resQ:(a,b)=>`Продолжить с фото ${a} из ${b}?`,resGo:'Продолжить',resNo:'Сначала',gOther:'С друзьями',guests:[['Осипенко',['g0912','os13','os16','north16','ioan17']],['Алла Коробова',['g1110','g1304','ak14','ak19','ds16']],['Марина Балтер',['g1305','mb22','mb24']],['Инна и Лёня',['lev22','li26','jer1908','gh24','ralli']],['Целикманы',['g1104','jer1704']],['Семья А. Матлюка',['ein22']],['Другие гости',['drb04','g0910','bur13']]]};
 const $=s=>document.querySelector(s),el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const yt=(id,q)=>'https://i.ytimg.com/vi/'+id+'/'+(q||'maxresdefault')+'.jpg';
 function coverOf(t){return t.cover||(t.v.length?yt(t.v[0][0]):'')}
@@ -272,6 +275,9 @@ addEventListener('hashchange',route);route();
  const G=$('#monthG');for(const t of L.slice(0,8)){const c=el('button','card');c.type='button';c.onclick=()=>{location.hash='t-'+t.id};const ph=el('div','ph');ph.append(img(coverOf(t),''),el('span','tag',t.y));const n=y-+t.s.slice(0,4);
   c.append(ph,el('span','nt',en?n+(n==1?' year ago':' years ago'):n+' '+(n%10==1&&n%100!=11?'год':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'года':'лет')+' назад'),el('h3',null,t.t));G.append(c)}
  $('#month').hidden=false})();
+// larger text (A+)
+(()=>{const H=document.documentElement;const set=v=>{H.classList.toggle('big',v);document.querySelectorAll('[data-fs]').forEach(b=>b.textContent=v?'A−':'A+');try{localStorage.setItem('bigText',v?'1':'0')}catch(_){}};
+ let v=false;try{v=localStorage.getItem('bigText')==='1'}catch(_){}set(v);document.addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(!b)return;e.preventDefault();set(!H.classList.contains('big'))})})();
 // years filter
 (()=>{const R=$('#regions'),ys=[...new Set(D.trips.map(t=>t.s.slice(0,4)))].sort();const w=el('div','yrs');w.append(el('span','lbl',IL.yrs));
  const set=y=>{w.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===y));R.querySelectorAll('.card[data-id]').forEach(c=>{const t=D.trips.find(x=>x.id===c.dataset.id);c.hidden=!!y&&t.s.slice(0,4)!==y});
@@ -316,10 +322,14 @@ try{if(localStorage.getItem('ssmus')==='0')sMus=false}catch(_){}
 SA.src=(SA.canPlayType('audio/webm; codecs="opus"')?'music/israel_loop.webm':'music/israel_loop.mp4');SA.volume=.55;
 function ssShow(i){si=(i+SL.length)%SL.length;const g=SL[si];const im=new Image();im.alt='';im.src=g[2]||g[0];
  const old=[...SF.children];SF.append(im);requestAnimationFrame(()=>requestAnimationFrame(()=>im.classList.add('on')));old.forEach(o=>{o.classList.remove('on');setTimeout(()=>o.remove(),1300)});
- $('#ssC').textContent=[g[1],g[4]].filter(Boolean).join(' — ');$('#ssN').textContent=(si+1)+' / '+SL.length;pre((SL[(si+1)%SL.length]||[])[2]);ssTimer()}
+ $('#ssC').textContent=[g[1],g[4]].filter(Boolean).join(' — ');$('#ssN').textContent=(si+1)+' / '+SL.length;if(ssKey){try{if(si>=SL.length-1)localStorage.removeItem(ssKey);else localStorage.setItem(ssKey,JSON.stringify({i:si,n:SL.length}))}catch(_){}}pre((SL[(si+1)%SL.length]||[])[2]);ssTimer()}
 function ssTimer(){clearTimeout(sT);if(sPlay)sT=setTimeout(()=>ssShow(si+1),DELAY)}
 function ssMusic(){$('#ssM').style.opacity=sMus?1:.45;if(sMus&&sPlay&&!SS.hidden)SA.play().catch(()=>{});else SA.pause()}
-function ss(list,i){if(SS.hidden&&LBE.hidden)ovPush();SL=list;SF.textContent='';sPlay=true;$('#ssPl').textContent='❚❚';SS.hidden=false;document.body.style.overflow='hidden';ssShow(i||0);ssMusic();$('#ssPl').focus();ssWake()}
+let ssKey=null;
+function ss(list,i){if(SS.hidden&&LBE.hidden)ovPush();ssKey=null;SL=list;SF.textContent='';sPlay=true;$('#ssPl').textContent='❚❚';SS.hidden=false;document.body.style.overflow='hidden';ssShow(i||0);ssMusic();$('#ssPl').focus();ssWake();
+ const tid=list===G&&!TV.hidden?$('#tT').textContent:list===D.best?'best':null;ssKey=tid?'ilres:'+tid:null;const rb=$('#ssR');rb.hidden=true;clearTimeout(rb._t);
+ if(ssKey&&!i){let v=null;try{v=JSON.parse(localStorage.getItem(ssKey)||'null')}catch(_){}
+  if(v&&v.n===SL.length&&v.i>2&&v.i<SL.length-1){rb.textContent='';rb.append(el('span',null,IL.resQ(v.i+1,v.n)));const g=el('button','go',IL.resGo),n=el('button',null,IL.resNo);g.type=n.type='button';g.onclick=()=>{rb.hidden=true;ssShow(v.i)};n.onclick=()=>{rb.hidden=true};rb.append(g,n);SS.append(rb);rb.hidden=false;rb._t=setTimeout(()=>rb.hidden=true,12000)}}}
 function ssClose(p){if(SS.hidden)return;SS.hidden=true;if(p!==true)ovPop();clearTimeout(sT);SA.pause();SF.textContent='';if(TV.hidden)document.body.style.overflow=''}
 $('#ssX').onclick=()=>ssClose();$('#ssP').onclick=()=>ssShow(si-1);$('#ssNx').onclick=()=>ssShow(si+1);
 $('#ssPl').onclick=()=>{sPlay=!sPlay;$('#ssPl').textContent=sPlay?'❚❚':'▶';$('#ssPl').setAttribute('aria-label',sPlay?'Пауза':'Продолжить');ssTimer();ssMusic()};
