@@ -121,7 +121,7 @@ S = [
 ]
 P='2026__Toscana26__'
 S += [
- ('toscana26',P+'ОрвьетоF__DSC09289.jpg','Орвието','В соборе Орвието','Orvieto','Inside Orvieto Cathedral'),
+ ('toscana26',P+'ОрвьетоF__DSC09289.jpg','Орвьето','В соборе Орвьето','Orvieto','Inside Orvieto Cathedral'),
  ('toscana26',P+'Пьенца__F__DSC09745.jpg','Пьенца','Валь-д’Орча и гора Амиата','Pienza','Val d’Orcia and Monte Amiata'),
  ('toscana26',P+'Монтальчино__F__20260928_112933.jpg','Монтальчино','Вид с крепостной стены','Montalcino','The view from the fortress wall'),
  ('toscana26',P+'Montalpulchino__F__20260928_145259.jpg','Монтепульчано','Церковь Сан-Бьяджо','Montepulciano','The church of San Biagio'),

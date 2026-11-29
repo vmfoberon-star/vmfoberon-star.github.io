@@ -1,7 +1,7 @@
-ОрвьетоF__DSC09416|Орвието|Фасад собора|Orvieto|The cathedral façade
-ОрвьетоF__DSC09289|Орвието|В соборе Орвието|Orvieto|Inside Orvieto Cathedral
-ОрвьетоF__DSC09351|Орвието|Фрески капеллы|Orvieto|Chapel frescoes
-ОрвьетоF__DSC09484|Орвието|Лавки с керамикой|Orvieto|Ceramics shops
+ОрвьетоF__DSC09416|Орвьето|Фасад собора|Orvieto|The cathedral façade
+ОрвьетоF__DSC09289|Орвьето|В соборе Орвьето|Orvieto|Inside Orvieto Cathedral
+ОрвьетоF__DSC09351|Орвьето|Фрески капеллы|Orvieto|Chapel frescoes
+ОрвьетоF__DSC09484|Орвьето|Лавки с керамикой|Orvieto|Ceramics shops
 Пьенца__F__DSC09578|Пьенца|Вечерняя улица|Pienza|An evening street
 Пьенца__F__DSC09659|Пьенца|Крыши и холмы|Pienza|Roofs and hills
 Пьенца__F__DSC09745|Пьенца|Валь-д’Орча и гора Амиата|Pienza|Val d’Orcia and Monte Amiata
