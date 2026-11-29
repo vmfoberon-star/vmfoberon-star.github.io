@@ -466,6 +466,10 @@ html.lite .bar{background:var(--ink)}html.lite .show .bg{display:none}html.lite 
   <div class="map-head"><h2 id="newsTitle">New on the site</h2><p>in the last three weeks</p></div>
   <ul class="news-list" id="newsList"></ul>
 </div></section>
+<section class="news gut" id="annSec" hidden aria-labelledby="annTitle"><div class="in">
+  <div class="map-head"><h2 id="annTitle">Anniversaries</h2><p>where we were 5, 10, 15, 20 years ago</p></div>
+  <ul class="news-list" id="annList"></ul>
+</div></section>
 <section class="feature gut" style="display:none" aria-label="Latest trip"><div class="in" id="feature"></div></section>
 <section class="mapsec gut" id="map" aria-labelledby="mapTitle"><div class="in">
   <div class="map-head"><h2 id="mapTitle">Map of our trips</h2><p id="mapNote">Tap a dot to open a trip</p></div>
@@ -1111,6 +1115,11 @@ function renderStats(){
   $('#newsList').innerHTML=NEWS.map((n,k)=>`<li><button class="news-item" data-news="${k}"><b>${esc(n.trip)}</b><span>${esc(n.what)}</span><small>${new Date(n.date+'T12:00').toLocaleDateString(L,{day:'numeric',month:'long'})}</small></button></li>`).join('');
   $('#newsSec').hidden=false;
   $('#newsList').addEventListener('click',async e=>{const b=e.target.closest('[data-news]');if(!b)return;const n=NEWS[+b.dataset.news];await openTrip(n.slug);if(n.ep>=0)playEp(n.slug,n.ep)})})();
+(function(){const y=new Date().getFullYear(),en=document.documentElement.lang==='en';
+  const L=TRIPS.filter(t=>t.year&&+t.year<y&&(y-+t.year)%5===0).sort((a,b)=>+b.year-+a.year);if(!L.length)return;
+  const ago=n=>en?n+' years ago':n+' '+W(n,'год','года','лет')+' назад';
+  $('#annList').innerHTML=L.map(t=>`<li><button class="news-item" data-slug="${t.slug}"><b>${esc(t.title)}</b><span>${esc(t.place||'')}</span><small>${ago(y-+t.year)} · ${t.year}</small></button></li>`).join('');
+  $('#annSec').hidden=false})();
 function renderTimeline(){
   const dated=TRIPS.filter(t=>t.year);const byY={};dated.forEach(t=>(byY[t.year]=byY[t.year]||[]).push(t));
   const ys=Object.keys(byY).map(Number).sort((a,b)=>b-a);let html='',prev=null;
