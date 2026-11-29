@@ -2431,3 +2431,6 @@ D['Улица после дождя']='A street after the rain'
 D['У крепости Сант-Эльмо']="By Castel Sant'Elmo"
 D['+13 новых фото Андалусии']='+13 new photos of Andalusia'
 D['+4 новых фото Неаполя']='+4 new photos of Naples'
+D['Владимир на площади Испании']='Vladimir on the Plaza de España'
+D['Оля в Синтре']='Olya in Sintra'
+D['Оля на смотровой площадке']='Olya at the viewpoint'

@@ -234,3 +234,4 @@ rhodes19 +68 слайдов (42→110; Родос, Сими, Линдос, Мо�
 ### 27.11.2026 — разбор 2022 и 2023
 - 2022: Израиль lev22 +2, guv +5, jerold22 +4, ta22 +4, sat +1, modiin +4 (add22.py); portugal22 +13, azores22 +2.
 - 2023: Израиль rishon23 +1, yaffo23 +2, modiin +1, ta23 +4 (add23.py); spain23 +13, napoli23 +4.
+- 29.11.2026: ответы 2022–2023 — krest22, jerold23 (новые), ein22 +1; portugal22/azores22/spain23 по +1 (Оля, Владимир).
