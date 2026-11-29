@@ -1,5 +1,9 @@
 # RU -> EN strings for the English version of "Наш Израиль". Add new strings here; build fails listing missing ones.
 D = {
+ 'Гиват-ха-Прахим и Кейсария с Инной и Лёней': 'Givat HaPrahim and Caesarea with Inna and Lyonya',
+ 'Эйн-Карем с семьей А. Матлюка': "Ein Karem with A. Matlyuk's family",
+ 'Музей Ралли с Инной и Лёней': 'The Ralli Museum with Inna and Lyonya',
+
  'С Леной Стилинг: от Мёртвого моря до Эйлата': 'With Lena Stiling: from the Dead Sea to Eilat',
  'Масада и Мёртвое море с Аллой Коробовой': 'Masada and the Dead Sea with Alla Korobova',
  'Крепость Масада над Мёртвым морем и купание в солёной воде вместе с Аллой Коробовой.': 'The Masada fortress above the Dead Sea and a swim in the salty water with Alla Korobova.',
