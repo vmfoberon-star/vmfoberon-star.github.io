@@ -77,6 +77,8 @@ D = {
  'Пикник с друзьями в парке Канада на День независимости.': 'A picnic with friends in Canada Park on Independence Day.',
  'День независимости, 2024': 'Independence Day, 2024',
  'Прогулка с друзьями': 'A walk with friends',
+ 'Прогулка с Мариной Балтер, 2024': 'A walk with Marina Balter, 2024',
+ 'Прогулка с А. Коробовой, 2019': 'A walk with A. Korobova, 2019',
  'Март 2024': 'March 2024',
  'Весенняя прогулка с друзьями.': 'A spring walk with friends.',
  'MB 2024': 'MB 2024',

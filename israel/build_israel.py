@@ -37,7 +37,8 @@ for src,dst in [('israel_loop.webm','israel_loop.webm'),('israel_loop.m4a','isra
 data=dict(regions=data_il.REGIONS,trips=trips,concerts=sorted(data_il.CONCERTS,key=lambda c:c[2],reverse=True),hero=hero,best=best)
 html=open(os.path.join(D,'template_il.html'),encoding='utf8').read()
 og='<meta property="og:image" content="https://vmfoberon-star.github.io/israel/'+hero[0]+'">' if hero else ''
-html=html.replace('__DATA__',json.dumps(data,ensure_ascii=False)).replace('__OG__',og)
+NEWS=open(os.path.join(D,'added_il.json'),encoding='utf8').read() if os.path.exists(os.path.join(D,'added_il.json')) else '[]'
+html=html.replace('__NEWS_IL__',NEWS).replace('__DATA__',json.dumps(data,ensure_ascii=False)).replace('__OG__',og)
 open(os.path.join(OUT,'index.html'),'w',encoding='utf8').write(html)
 print('israel:',len(trips),'trips,',sum(len(t['g']) for t in trips),'photos,',len(data_il.CONCERTS),'concerts,',len(best),'best')
 
@@ -70,7 +71,7 @@ UI=[('<html lang="ru">','<html lang="en">'),
  ('<a class="brand" href="#">Наш Израиль</a>','<a class="brand" href="#">Our Israel</a>'),
  ('aria-label="Разделы"','aria-label="Sections"'),('<a href="#trips">Поездки</a>','<a href="#trips">Trips</a>'),
  ('<a href="#best">Лучшие фото</a>','<a href="#best">Best photos</a>'),('<a href="#mapSec">Карта</a>','<a href="#mapSec">Map</a>'),
- ('<a href="#concerts">Концерты</a>','<a href="#concerts">Concerts</a>'),('<a href="../">Путешествия по миру</a>','<a href="../../en/">World travels</a>'),
+ ('<a href="../">Путешествия по миру</a>','<a href="../../en/">World travels</a>'),
  ('title="Получать новости сайта">НОВОСТИ</a>','title="Get site news">NEWS</a>'),
  ('id="langLink" href="en/" hreflang="en" lang="en" title="English version">EN</a>','id="langLink" href="../" hreflang="ru" lang="ru" title="Русская версия">RU</a>'),
  ('Ольга и Владимир · 25 лет в Израиле','Olga and Vladimir · 25 years in Israel'),('<h1>Наш Израиль</h1>','<h1>Our Israel</h1>'),
@@ -90,7 +91,10 @@ UI=[('<html lang="ru">','<html lang="en">'),
  ("(ts.length==1?'поездка':ts.length<5?'поездки':'поездок')","(ts.length==1?'trip':'trips')"),
  ("f.title='Видео'","f.title='Video'"),("'▶  Смотреть'","'▶  Watch'"),
  ("'▶  Слайд-шоу с музыкой · '+G.length+' фото'","'▶  Slideshow with music · '+G.length+' photos'"),
- ("p:'Концерт'","p:'Concert'"),("textContent='Концерты и выходы'","textContent='Concerts and evenings out'"),
+ ('<a href="#concerts">Концерты</a><a href="#" data-srch>Поиск</a>','<a href="#concerts">Concerts</a><a href="#" data-srch>Search</a>'),
+ ('<h2>Новое на сайте</h2>','<h2>New on the site</h2>'),
+ ('aria-label="Поиск"><div class="in"><div class="top"><input id="srchQ" type="search" placeholder="Место, город, концерт…"','aria-label="Search"><div class="in"><div class="top"><input id="srchQ" type="search" placeholder="Place, town, concert…"'),
+ ('Например: Кейсария, Кинерет, Яффо, Масада','For example: Caesarea, Kinneret, Jaffa, Masada'),("textContent='Концерты и выходы'","textContent='Concerts and evenings out'"),
  ("sPlay?'Пауза':'Продолжить'","sPlay?'Pause':'Resume'"),("' кадров из наших поездок'","' shots from our trips'"),
  ("'music/israel_loop.webm':'music/israel_loop.mp4'","'../music/israel_loop.webm':'../music/israel_loop.mp4'"),
  ('aria-label="Районы"','aria-label="Regions"'),("'Районы'","'Regions'")]
@@ -100,7 +104,7 @@ for a,b in UI:
         if 'Районы' in a: continue
         raise SystemExit('israel EN: UI string not found in template: '+a)
     eh=eh.replace(a,b)
-eh=eh.replace('__DATA__',json.dumps(ed,ensure_ascii=False)).replace('__OG__',og)
+eh=eh.replace('__NEWS_IL__',NEWS).replace('__DATA__',json.dumps(ed,ensure_ascii=False)).replace('__OG__',og)
 left=sorted(set(re.findall(r'[А-Яа-яЁё][А-Яа-яЁё \-]*',eh))-{'Русская версия'})
 if left: print('israel EN: untranslated fragments:',left[:30])
 os.makedirs(os.path.join(OUT,'en'),exist_ok=True)
