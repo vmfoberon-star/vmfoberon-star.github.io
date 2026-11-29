@@ -1,5 +1,11 @@
 # RU -> EN strings for the English version of "Наш Израиль". Add new strings here; build fails listing missing ones.
 D = {
+ 'С Леной Стилинг: от Мёртвого моря до Эйлата': 'With Lena Stiling: from the Dead Sea to Eilat',
+ 'Масада и Мёртвое море с Аллой Коробовой': 'Masada and the Dead Sea with Alla Korobova',
+ 'Крепость Масада над Мёртвым морем и купание в солёной воде вместе с Аллой Коробовой.': 'The Masada fortress above the Dead Sea and a swim in the salty water with Alla Korobova.',
+ 'С Эллой Бурвиной, 2013': 'With Ella Burvina, 2013',
+ 'Март 2013 года: Оля в гостях у Эллы Бурвиной, подруги из Челябинска, которая тоже живёт в Израиле.': 'March 2013: Olya visiting Ella Burvina, a friend from Chelyabinsk who also lives in Israel.',
+
  'Иерусалим': 'Jerusalem',
  'Тель-Авив и Яффо': 'Tel Aviv and Jaffa',
  'Север: Хайфа, Галилея, Голаны': 'North: Haifa, Galilee, Golan',
