@@ -2515,6 +2515,8 @@ D.update({
 "Водопад": "A waterfall",
 "Древняя синагога": "An ancient synagogue",
 "С Осипенко на севере": "With the Osipenkos in the north",
+"С Осипенко на севере, 2016 (1)": "With the Osipenkos in the north, 2016 (1)",
+"С Осипенко на севере, 2016 (2)": "With the Osipenkos in the north, 2016 (2)",
 "Хайфа · Бахайские сады · Рош-ха-Никра · Галилея": "Haifa · Baha'i Gardens · Rosh HaNikra · Galilee",
 "Конец декабря 2016 года, друзья снова у нас: Бахайские сады над Хайфским заливом, гроты Рош-ха-Никры у самой ливанской границы и зимняя Галилея с водопадом.": "Late December 2016, our friends are back: the Baha'i Gardens above Haifa Bay, the Rosh HaNikra grottoes right by the Lebanese border and a wintry Galilee with a waterfall."
 })
