@@ -161,6 +161,7 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important;tran
 
 <main>
 <section id="news" class="chap gut" hidden><div class="in"><span class="eyebrow" id="newsN"></span><h2>Новое на сайте</h2><div class="grid newsg" id="newsG"></div></div></section>
+<section id="month" class="chap gut" hidden><div class="in"><span class="eyebrow" id="monthN"></span><h2 id="monthH">В этом месяце в разные годы</h2><div class="grid newsg" id="monthG"></div></div></section>
 <section id="trips" class="gut"><div class="in" id="regions"></div></section>
 <section id="best" class="chap gut"><div class="in">
   <span class="eyebrow" id="bestN"></span><h2>Лучшие фото</h2>
@@ -263,6 +264,14 @@ addEventListener('hashchange',route);route();
 (()=>{const now=Date.now(),seen=new Set(),L=[];for(const a of NEWS_IL.slice().sort((x,y)=>y.date.localeCompare(x.date))){if(now-Date.parse(a.date)>21*864e5||seen.has(a.id))continue;const t=D.trips.find(x=>x.id===a.id);if(!t)continue;seen.add(a.id);L.push([a,t])}
  if(!L.length)return;$('#news').hidden=false;$('#newsN').textContent=IL.newN(L.length);const G=$('#newsG');
  for(const [a,t] of L.slice(0,8)){const c=el('button','card');c.type='button';c.onclick=()=>{location.hash='t-'+t.id};const ph=el('div','ph');ph.append(img(coverOf(t),''),el('span','tag',t.y));c.append(ph,el('span','nt',(a.kind==='new'?IL.newT:IL.newP)+' · '+a.date.slice(8,10)+'.'+a.date.slice(5,7)),el('h3',null,t.t));G.append(c)}})();
+// this month in past years
+(()=>{const d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),en=/^en/.test(document.documentElement.lang);
+ const L=D.trips.filter(t=>t.s&&t.s.slice(5,7)===m&&+t.s.slice(0,4)<y).sort((a,b)=>b.s.localeCompare(a.s));if(!L.length)return;
+ const mn=d.toLocaleDateString(en?'en-GB':'ru-RU',{month:'long'}),MN=mn[0].toUpperCase()+mn.slice(1);
+ $('#monthH').textContent=en?MN+' in past years':MN+' в разные годы';$('#monthN').textContent=en?L.length+' trips':L.length+' '+(L.length%10==1&&L.length%100!=11?'поездка':[2,3,4].includes(L.length%10)&&![12,13,14].includes(L.length%100)?'поездки':'поездок');
+ const G=$('#monthG');for(const t of L.slice(0,8)){const c=el('button','card');c.type='button';c.onclick=()=>{location.hash='t-'+t.id};const ph=el('div','ph');ph.append(img(coverOf(t),''),el('span','tag',t.y));const n=y-+t.s.slice(0,4);
+  c.append(ph,el('span','nt',en?n+(n==1?' year ago':' years ago'):n+' '+(n%10==1&&n%100!=11?'год':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'года':'лет')+' назад'),el('h3',null,t.t));G.append(c)}
+ $('#month').hidden=false})();
 // years filter
 (()=>{const R=$('#regions'),ys=[...new Set(D.trips.map(t=>t.s.slice(0,4)))].sort();const w=el('div','yrs');w.append(el('span','lbl',IL.yrs));
  const set=y=>{w.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===y));R.querySelectorAll('.card[data-id]').forEach(c=>{const t=D.trips.find(x=>x.id===c.dataset.id);c.hidden=!!y&&t.s.slice(0,4)!==y});
