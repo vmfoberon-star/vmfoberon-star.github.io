@@ -187,6 +187,30 @@ body.tvmode .show .home-btn{opacity:0;transition:opacity .3s}body.tvmode .show:h
 .ch-head h3{font-family:var(--cond);font-weight:600;font-size:clamp(1.6rem,3.4vw,2.4rem);text-transform:uppercase;margin:6px 0 0;line-height:1.05}
 .ch-head p{margin:6px 0 0;color:#CFCAC0;max-width:60ch}
 .ch .eps{padding:0}
+#vidSec .ch-head h3::before,#phSec .ch-head h3::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.4em;border-radius:50%;background:var(--amber);vertical-align:.12em}
+.route .rt-go{grid-column:2;border:1px solid var(--rule);border-radius:6px;padding:12px 14px;background:#15171a;display:grid;gap:10px}
+.route .rt-go h4{margin:0;font-family:var(--cond);font-weight:600;font-size:1.25rem;text-transform:uppercase;letter-spacing:.03em}
+.route .rt-go .acts{display:flex;flex-wrap:wrap;gap:8px}
+.route .rt-go .btn{padding:9px 14px;font-size:13.5px}
+.route .rt-go .none{color:var(--muted);font-size:.92rem;margin:0}
+.route li .has{display:inline-flex;gap:4px;margin-left:8px;vertical-align:1px}.route li .has i{font-style:normal;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(226,176,74,.55);color:var(--amber);border-radius:9px;padding:1px 6px}
+.route li.empty span{color:var(--muted)}
+.tripnav{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-block:8px 80px;border-top:1px solid var(--rule)}
+.tripnav button{display:grid;gap:4px;text-align:left;background:#15171a;border:1px solid var(--rule);border-radius:6px;padding:14px 18px;color:var(--paper);cursor:pointer;font:inherit}
+.tripnav button:hover{border-color:var(--amber)}.tripnav button.nx{text-align:right}.tripnav .k{color:var(--amber);font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.tripnav b{font-family:var(--cond);font-weight:600;font-size:1.25rem;text-transform:uppercase}.tripnav .y{color:var(--muted);font-size:.9rem}
+.srch{position:fixed;inset:0;z-index:120;background:rgba(10,11,13,.97);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 20px 60px}
+.srch .in{max-width:900px;margin:0 auto;display:grid;gap:18px}
+.srch .top{display:flex;gap:12px;align-items:center}.srch input{flex:1;font:inherit;font-size:1.25rem;padding:14px 18px;border-radius:6px;border:1px solid var(--rule);background:#15171a;color:var(--paper)}
+.srch input:focus{outline:2px solid var(--amber);outline-offset:1px}.srch .x{width:46px;height:46px;border-radius:50%;border:1px solid rgba(238,234,226,.35);background:transparent;color:var(--paper);font-size:22px;cursor:pointer}
+.srch .hint{color:var(--muted);margin:0}.srch .res{display:grid;gap:12px}
+.srch .r{display:grid;grid-template-columns:120px 1fr;gap:14px 18px;border:1px solid var(--rule);border-radius:6px;padding:12px;background:#131518}
+.srch .r .pic{width:120px;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:#1b1d20;cursor:pointer;border:0;padding:0}.srch .r .pic img{width:100%;height:100%;object-fit:cover}
+.srch .r h4{margin:0;font-family:var(--cond);font-weight:600;font-size:1.3rem;text-transform:uppercase;cursor:pointer}.srch .r h4 span{color:var(--muted);font-size:.95rem;text-transform:none;font-family:inherit;font-weight:400}
+.srch .r .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.srch .r .btn{padding:8px 12px;font-size:13px}
+@media (max-width:600px){.srch .r{grid-template-columns:1fr}.srch .r .pic{width:100%}.tripnav{grid-template-columns:1fr}}
+.route li{cursor:pointer!important}.route li:hover{background:#1a1c20}
+@media (max-width:760px){.route .rt-go{grid-column:1/-1}}
 /* stats */
 .stats{padding-block:40px 8px}.stats .in{display:grid;gap:18px}
 .st-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -398,6 +422,7 @@ html.lite .bar{background:var(--ink)}html.lite .show .bg{display:none}html.lite 
   <a class="brand" href="#top">Our Travels</a>
   <nav id="yearNav" aria-label="Years"></nav>
   <a class="lang" href="#gallery" title="Photo gallery">PHOTOS</a>
+  <a class="lang" href="#" data-srch title="Search the site">SEARCH</a>
   <a class="lang subtop" href="https://forms.gle/Nj8ZNiajMpERk1y78" target="_blank" rel="noopener" title="Get site updates (form in Russian)">UPDATES</a>
   <a class="lang" href="../israel/en/" title="Our Israel">ISRAEL</a>
   <a class="lang" id="langLink" href="../" hreflang="ru" lang="ru" title="Русская версия">RU</a>
@@ -476,14 +501,16 @@ html.lite .bar{background:var(--ink)}html.lite .show .bg{display:none}html.lite 
   <div class="gut"><section class="in route" id="reelRoute" hidden></section></div>
   <div class="gut"><section class="in strip" id="reelStrip" hidden></section></div>
   <div class="gut"><div class="in eps" id="reelEps"></div></div>
+  <div class="gut"><nav class="in tripnav" id="reelNav" aria-label="Trips"></nav></div>
 </div>
 
 
+<div class="srch" id="srch" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="in"><div class="top"><input id="srchQ" type="search" placeholder="City, place, country…" autocomplete="off"><button class="x" id="srchX" aria-label="Close">×</button></div><p class="hint" id="srchHint">For example: Florence, castle, cathedral, lake</p><div class="res" id="srchRes"></div></div></div>
 <div class="show" id="show" hidden role="dialog" aria-modal="true" aria-label="Slideshow">
   <div class="layer" id="showA"><img class="bg" alt=""><img class="fg" alt=""></div>
   <div class="layer" id="showB"><img class="bg" alt=""><img class="fg" alt=""></div>
   <div class="show-shade"></div>
-  <button class="home-btn" data-home aria-label="Back to the home page">← Home</button>
+  <button class="home-btn" data-back aria-label="Back to the previous page">← Back</button>
   <div class="show-top"><span id="showTitle"></span><span id="showCount"></span></div>
   <div class="show-cap"><div class="eyebrow" id="showCity"></div><div class="cap" id="showCap" aria-live="polite"></div></div>
   <div class="show-ctl">
@@ -504,7 +531,7 @@ html.lite .bar{background:var(--ink)}html.lite .show .bg{display:none}html.lite 
 
 <div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="plTitle">
   <button class="close" id="plClose" aria-label="Close video">×</button>
-  <button class="home-btn" data-home aria-label="Back to the home page">← Home</button>
+  <button class="home-btn" data-back aria-label="Back to the previous page">← Back</button>
   <div class="pl-top"><div><span id="plTrip"></span><b id="plTitle"></b></div><span id="plCount"></span></div>
   <div class="pl-frame"><div class="pl-box"><div id="ytp"></div></div></div>
   <div class="pl-bar">
@@ -623,6 +650,9 @@ $('#chapters').innerHTML=groups.map(g=>`
 
 // reel
 const reel=$('#reel');let lastFocus=null;
+const RL=/^en/.test(document.documentElement.lang)?{vid:'Video',films:'Films from the trip',all:'▶ Play all films',nf:n=>n+(n==1?' film':' films'),ph:'Photos',phs:'Photos from the trip',show:'▶ Slideshow',np:n=>n+' photos',pl:'Photos of this place',none:'No separate photos or films of this place.',vidOf:'Films:',place:'Place',prev:'← Previous trip',next:'Next trip →',ph1:'photo',vd1:'video',photosN:n=>'▶ Photos · '+n,none2:'Nothing found. Try another word.',found:n=>n+' trips found'}:{vid:'Видео',films:'Фильмы о поездке',all:'▶ Смотреть все фильмы',nf:n=>pl(n,'фильм','фильма','фильмов'),ph:'Фото',phs:'Фотографии',show:'▶ Слайд-шоу',np:n=>n+' фото',pl:'Фото этого места',none:'Отдельных фото и фильмов об этом месте нет.',vidOf:'Фильмы:',place:'Место',prev:'← Предыдущая поездка',next:'Следующая поездка →',ph1:'фото',vd1:'видео',photosN:n=>'▶ Фото · '+n,none2:'Ничего не нашлось. Попробуйте другое слово.',found:n=>'Найдено: '+pl(n,'поездка','поездки','поездок')};
+function renderNav(t){const i=TRIPS.indexOf(t),a=TRIPS[i-1],b=TRIPS[i+1],el=$('#reelNav');if(!el)return;
+  el.innerHTML=(a?`<button data-slug="${a.slug}"><span class="k">${RL.prev}</span><b>${esc(a.title)}</b><span class="y">${esc(a.year||'')}</span></button>`:'<span></span>')+(b?`<button class="nx" data-slug="${b.slug}"><span class="k">${RL.next}</span><b>${esc(b.title)}</b><span class="y">${esc(b.year||'')}</span></button>`:'<span></span>')}
 async function openTrip(slug){
   const t=TRIPS.find(x=>x.slug===slug);if(!t)return;
   lastFocus=document.activeElement;
@@ -636,13 +666,12 @@ async function openTrip(slug){
     <p class="lede">${esc(t.blurb)}</p>
     <div class="facts"><span><b>${t.eps.length}</b>${pl(t.eps.length,'film','films','films').replace(/^\d+ /,'')}</span><span><b>${fmt(dur(t))}</b></span>${t.gal?`<span><b>${t.gal.slides.length}</b>photos</span>`:''}</div>
     <div class="ctas"><button class="btn solid" data-ep="0">▶ Play all</button>${t.gal?`<button class="btn ghost" data-gal="${t.slug}">▶ Photo slideshow</button>`:''}${shareBtn}<a class="btn ghost" href="https://www.youtube.com/playlist?list=${t.list}" target="_blank" rel="noopener">YouTube playlist</a></div></div>`;
-  $('#reelEps').className='in eps';
-  $('#reelEps').innerHTML=t.eps.map((e,i)=>`
-    <a class="ep" data-ep="${i}" href="https://www.youtube.com/watch?v=${e[0]}&list=${t.list}" target="_blank" rel="noopener">
-      <div class="th"><img src="${THUMBS[e[0]]||`https://i.ytimg.com/vi/${e[0]}/mqdefault.jpg`}" alt="" loading="lazy"><span class="play"></span><span class="dur">${e[2]}</span></div>
-      <div class="row"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(e[1])}</span></div>
-    </a>`).join('');
-  showRoute(t);showStrip(t);
+  $('#reelEps').className='in chapters';
+  $('#reelEps').innerHTML=`<section class="ch" id="vidSec">
+    <header class="ch-head"><div><div class="eyebrow">${RL.vid} · ${RL.nf(t.eps.length)} · ${fmt(dur(t))}</div><h3>${RL.films}</h3></div>
+    <button class="btn ghost" data-ep="0">${RL.all}</button></header>
+    <div class="eps">${filmCards(t)}</div></section>`;
+  showRoute(t);showStrip(t);renderNav(t);
   reel.dataset.trip=t.slug;
   reel.hidden=false;reel.scrollTop=0;document.body.style.overflow='hidden';$('#reelClose').focus();
 }
@@ -651,7 +680,12 @@ function setHash(slug){if(location.hash!=='#'+slug)history.pushState({trip:slug}
 function closeTrip(fromPop){if(reel.hidden)return;closePlayer(true);reel.hidden=true;document.body.style.overflow='';
   if(!fromPop){if(history.state&&history.state.trip)history.back();else history.replaceState(null,'',location.pathname+location.search)}
   lastFocus&&lastFocus.focus&&lastFocus.focus()}
+let homing=false;
+function ovPush(){if(TV.on)return;const st=history.state||{};if(st.ov)return;history.pushState(Object.assign({},st,{ov:1}),'',location.href)}
+function ovPop(){const st=history.state;if(st&&st.ov)history.back()}
 window.addEventListener('popstate',()=>{const h=location.hash.slice(1);
+  if(homing){homing=false;if(location.hash)history.replaceState(null,'',location.pathname+location.search);return}
+  if(!(history.state&&history.state.ov)&&(!show.hidden||!player.hidden)){if(!show.hidden)closeShow(true);if(!player.hidden)closePlayer(true);return}
   if(TRIPS.some(t=>t.slug===h)){if(reel.hidden||reel.dataset.trip!==h)openTripNoPush(h)} else closeTrip(true)});
 function openTripNoPush(slug){history.replaceState({trip:slug},'','#'+slug);openTrip(slug)}
 const shareBtn=`<button class="btn ghost" data-share>Share</button>`;
@@ -669,7 +703,7 @@ function loadYT(){return ytReady||(ytReady=new Promise((res,rej)=>{if(window.YT&
   const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=rej;document.head.appendChild(s);setTimeout(()=>rej('timeout'),8000)}))}
 async function playEp(slug,i){
   pTrip=TRIPS.find(x=>x.slug===slug);pIdx=Math.max(0,Math.min(i,pTrip.eps.length-1));const e=pTrip.eps[pIdx];
-  player.hidden=false;$('#plTrip').textContent=`${pTrip.title} · ${pTrip.year||''}`;$('#plTitle').textContent=`${String(pIdx+1).padStart(2,'0')}. ${e[1]}`;
+  if(player.hidden)ovPush();player.hidden=false;$('#plTrip').textContent=`${pTrip.title} · ${pTrip.year||''}`;$('#plTitle').textContent=`${String(pIdx+1).padStart(2,'0')}. ${e[1]}`;
   $('#plCount').textContent=`${pIdx+1} / ${pTrip.eps.length}`;$('#plPrev').disabled=pIdx===0;$('#plNext').disabled=pIdx===pTrip.eps.length-1;
   $('#plYT').href=`https://www.youtube.com/watch?v=${e[0]}&list=${pTrip.list}`;$('#plClose').focus();
   try{if(plainFrame)throw 0;await loadYT();
@@ -678,7 +712,7 @@ async function playEp(slug,i){
     else ytp.loadVideoById(e[0]);
   }catch(err){plainFrame=true;$('.pl-box').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${e[0]}?autoplay=1&rel=0&playsinline=1&vq=hd2160" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(e[1])}"></iframe>`}
 }
-function closePlayer(){if(TV.on&&!TV.internal)tvStop();if(player.hidden)return;player.hidden=true;try{ytp&&ytp.stopVideo&&ytp.stopVideo()}catch(e){}if(plainFrame)$('.pl-box').innerHTML='<div id="ytp"></div>';}
+function closePlayer(fromPop){if(TV.on&&!TV.internal)tvStop();if(player.hidden)return;player.hidden=true;if(fromPop!==true&&!TV.internal)ovPop();try{ytp&&ytp.stopVideo&&ytp.stopVideo()}catch(e){}if(plainFrame)$('.pl-box').innerHTML='<div id="ytp"></div>';}
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-ep]');if(a&&reel.dataset.trip){ev.preventDefault();ev.stopPropagation();playEp(reel.dataset.trip,+a.dataset.ep)}},true);
 $('#plPrev').addEventListener('click',()=>playEp(pTrip.slug,pIdx-1));
 $('#plNext').addEventListener('click',()=>playEp(pTrip.slug,pIdx+1));
@@ -688,8 +722,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-slug]');
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!reel.hidden)closeTrip();if(ev.key==='Enter'&&ev.target.matches('.pic[role=button]'))openTrip(ev.target.dataset.slug)});
 $('#reelClose').addEventListener('click',()=>closeTrip());
 reel.addEventListener('scroll',()=>$('#reelBand').classList.toggle('on',reel.scrollTop>30),{passive:true});
+document.addEventListener('click',ev=>{if(!ev.target.closest('[data-back]'))return;ev.preventDefault();ev.stopPropagation();if(!show.hidden)closeShow();else if(!player.hidden)$('#plClose').click()},true);
 document.addEventListener('click',ev=>{if(!ev.target.closest('[data-home]'))return;ev.preventDefault();ev.stopPropagation();goHome()},true);
-function goHome(){const hadTrip=!reel.hidden;if(TV.on)tvStop();if(!show.hidden)closeShow();closePlayer();closeTrip();if(!hadTrip&&location.hash)history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),60)}
+function goHome(){if(TV.on)tvStop();const st=history.state||{};const n=(st.ov?1:0)+(st.trip?1:0);if(!show.hidden)closeShow(true);closePlayer(true);closeTrip(true);
+  if(n){homing=true;history.go(-n)}else if(location.hash)history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),60)}
 
 // photo trips: page with photo grid + full-screen slideshow with music
 function photoCard(t,sl,i,ch){return `
@@ -715,16 +751,18 @@ function openPhotoTrip(t){
         <button class="btn ghost" data-show="${s0}" data-ch="${ci}">▶ Play chapter · ${c.n} photos</button></header>
         <div class="eps">${items.map((sl,k)=>photoCard(t,sl,s0+k,ci)).join('')}</div></section>`}).join('');
   } else {
-    $('#reelEps').className='in eps';
-    $('#reelEps').innerHTML=t.slides.map((sl,i)=>photoCard(t,sl,i,null)).join('');
+    if(t.eps&&t.eps.length){$('#reelEps').innerHTML=`<section class="ch" id="phSec"><header class="ch-head"><div><div class="eyebrow">${RL.ph} · ${RL.np(t.slides.length)}</div><h3>${RL.phs}</h3></div>
+      <button class="btn ghost" data-show="0">${RL.show}</button></header><div class="eps">${t.slides.map((sl,i)=>photoCard(t,sl,i,null)).join('')}</div></section>`}
+    else{$('#reelEps').className='in eps';
+    $('#reelEps').innerHTML=t.slides.map((sl,i)=>photoCard(t,sl,i,null)).join('');}
   }
   if(t.eps&&t.eps.length){loadThumbs().then(()=>{const box=$('#vidSec .eps');if(box)box.innerHTML=filmCards(t)});
-    $('#reelEps').insertAdjacentHTML('afterbegin',`<section class="ch" id="vidSec">
+    $('#reelEps').insertAdjacentHTML('beforeend',`<section class="ch" id="vidSec">
       <header class="ch-head"><div><div class="eyebrow">Video · ${pl(t.eps.length,'film','films','films')} · ${fmt(dur(t))}</div>${t.vidH?`<h3>${esc(t.vidH)}</h3><p>${esc(t.vidP)}</p>`:`<h3>Shot on video</h3><p>Short films made from our video footage of this trip.</p>`}</div>
       <button class="btn ghost" data-ep="0">▶ Play the films</button></header>
       <div class="eps">${filmCards(t)}</div></section>`);
     if(!nCh)$('#reelEps').className='in chapters';}
-  showRoute(t);showStrip(t);
+  showRoute(t);showStrip(t);renderNav(t);
   reel.dataset.trip=t.slug;
   reel.hidden=false;reel.scrollTop=0;document.body.style.overflow='hidden';$('#reelClose').focus();
 }
@@ -765,10 +803,12 @@ const galCache={};
 function galShow(s){if(!galCache[s]){const t=TRIPS.find(x=>x.slug===s);galCache[s]={slug:'g:'+s,title:t.title,year:t.year,slides:t.gal.slides,music:t.gal.music}}return galCache[s]}
 async function openGallery(s){document.body.style.cursor='progress';try{await loadPhotos('g:'+s)}catch(e){document.body.style.cursor='';return}document.body.style.cursor='';startShow('g:'+s,0)}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-gal]');if(!b)return;ev.preventDefault();ev.stopPropagation();openGallery(b.dataset.gal)},true);
-function startShow(slug,i,ch){
-  sTrip=slug==='best'?BEST:slug.startsWith('g:')?galShow(slug.slice(2)):TRIPS.find(x=>x.slug===slug); show.hidden=false;showWake();
-  i=i||0; sList=[]; sLabel=sTrip.year?`${sTrip.title} · ${sTrip.year}`:sTrip.title; let first=0;
-  if(ch!=null&&sTrip.chapters){let off=0;for(let k=0;k<ch;k++)off+=sTrip.chapters[k].n;const c=sTrip.chapters[ch];
+let sOnly=null;
+function startShow(slug,i,ch,only){
+  sTrip=slug==='best'?BEST:slug.startsWith('g:')?galShow(slug.slice(2)):TRIPS.find(x=>x.slug===slug); if(show.hidden)ovPush(); show.hidden=false;showWake();
+  i=i||0; sList=[]; sLabel=sTrip.year?`${sTrip.title} · ${sTrip.year}`:sTrip.title; let first=0; sOnly=only||null;
+  if(only){sList=only.list.slice();first=0;sLabel=`${sTrip.title} · ${only.name}`;ch=null;}
+  else if(ch!=null&&sTrip.chapters){let off=0;for(let k=0;k<ch;k++)off+=sTrip.chapters[k].n;const c=sTrip.chapters[ch];
     for(let k=0;k<c.n;k++)sList.push(off+k); first=i-off; sLabel=`${sTrip.title} · ${c.name}`;}
   else {for(let k=0;k<sTrip.slides.length;k++)sList.push(k); first=i;}
   sCh=ch; $('#showTitle').textContent=sLabel; $('#showShare').hidden=$('#showEndShare').hidden=sTrip!==BEST;
@@ -778,8 +818,8 @@ function startShow(slug,i,ch){
   setPlaying(true); audio.play().then(()=>fadeAudio(0.85,1500)).catch(()=>{});
   $('#showPlay').focus();
 }
-function endShow(){if(TV.on){fadeAudio(0,1200);setPlaying(false);setTimeout(tvNext,1300);return}$('#showEndTitle').textContent=sCh!=null?sTrip.chapters[sCh].name:(sTrip.year?`${sTrip.title}, ${sTrip.year}`:sTrip.title);setPlaying(false);fadeAudio(0,1200);$('#showEnd').hidden=false;}
-function closeShow(){if(TV.on&&!TV.internal)tvStop();clearTimeout(sTimer);sPlaying=false;audio.pause();show.hidden=true;$('#showEnd').hidden=true;}
+function endShow(){if(TV.on){fadeAudio(0,1200);setPlaying(false);setTimeout(tvNext,1300);return}$('#showEndTitle').textContent=sOnly?sOnly.name:sCh!=null?sTrip.chapters[sCh].name:(sTrip.year?`${sTrip.title}, ${sTrip.year}`:sTrip.title);setPlaying(false);fadeAudio(0,1200);$('#showEnd').hidden=false;}
+function closeShow(fromPop){if(TV.on&&!TV.internal)tvStop();const was=!show.hidden;clearTimeout(sTimer);sPlaying=false;audio.pause();show.hidden=true;$('#showEnd').hidden=true;if(was&&fromPop!==true&&!TV.internal)ovPop();}
 document.addEventListener('click',ev=>{
   const s=ev.target.closest('[data-show]'); if(s){ev.preventDefault();ev.stopPropagation();startShow(reel.dataset.trip,+s.dataset.show,s.dataset.ch!=null?+s.dataset.ch:null);}
 },true);
@@ -790,7 +830,7 @@ $('#showBack').addEventListener('click',()=>seekTo(sIdx-SKIP));
 $('#showFwd').addEventListener('click',()=>seekTo(sIdx+SKIP));
 $('#showSeek').addEventListener('input',e=>seekTo(+e.target.value));
 $('#showClose').addEventListener('click',closeShow);
-$('#showAgain').addEventListener('click',()=>{$('#showEnd').hidden=true;startShow(sTrip.slug,sList[0],sCh);});
+$('#showAgain').addEventListener('click',()=>{$('#showEnd').hidden=true;startShow(sTrip.slug,sList[0],sCh,sOnly);});
 $('#showMute').addEventListener('click',()=>{audio.muted=!audio.muted;$('#showMute').textContent=audio.muted?'♪̸':'♪';$('#showMute').setAttribute('aria-pressed',String(audio.muted));
   $('#showMute').classList.toggle('off',audio.muted); if(!audio.muted&&sPlaying){audio.volume=0.85;audio.play().catch(()=>{});}});
 document.addEventListener('keydown',ev=>{ if(show.hidden)return; showWake(); ev.stopImmediatePropagation();
@@ -908,6 +948,18 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('#gallIn 
   const t=TRIPS.find(x=>x.slug===k);if(t.gal&&!t.slides){openGallery(k);return}
   document.body.style.cursor='progress';try{await loadPhotos(k)}catch(e){document.body.style.cursor='';return}document.body.style.cursor='';startShow(k,0)},true);
 try{buildGallery()}catch(e){console.log(e)}
+const PL_STOP=new Set('и на в у де ди дель деи дела ин ле ла над апон под замок замка озеро озера вилла аэропорт часть день площадь собор святого святой музей дом галерея мост сад бывшее рисовые террасы бухта пьяцца квартал дорога энтони куина and the of in on at upon castle lake villa airport near part day square cathedral museum house gallery bridge garden former rice terraces bay quarter road'.split(' '));
+const plTok=s=>String(s||'').toLowerCase().replace(/ё/g,'е').split(/[^a-zа-я0-9]+/).filter(w=>w.length>=4&&!PL_STOP.has(w));
+function plLev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return d[a.length][b.length]}
+const plHit=(w,x)=>x===w||(w.length>=5&&x.startsWith(w.slice(0,Math.max(5,w.length-2))))||(w.length>=6&&plLev(w,x)<=2)||(w.length>=4&&w.length<6&&plLev(w,x)<=1&&x[0]===w[0]);
+function placeMedia(t,uniq){
+  const names=uniq.map(s=>s[RT_LANG]),toks=names.map(plTok),freq={};toks.forEach(a=>[...new Set(a)].forEach(w=>freq[w]=(freq[w]||0)+1));
+  const keys=toks.map(a=>a.filter((w,k)=>k===0||freq[w]===1));
+  const m=(k,txt)=>{const xs=plTok(txt);return keys[k].some(w=>xs.some(x=>plHit(w,x)))};
+  const g=t.slides?{slug:t.slug,sl:t.slides}:t.gal?{slug:'g:'+t.slug,sl:t.gal.slides}:null;
+  return uniq.map((s,k)=>({name:names[k],photos:g?g.sl.map((x,i)=>m(k,x[1]+' '+x[2])?i:-1).filter(i=>i>=0):[],gslug:g&&g.slug,
+    eps:(t.eps||[]).map((e,i)=>m(k,e[1])?i:-1).filter(i=>i>=0)}));
+}
 function showRoute(t){
   const box=$('#reelRoute');const r=t.route;
   if(!r||!r.stops||r.stops.length<2){box.hidden=true;box.innerHTML='';return}
@@ -916,9 +968,18 @@ function showRoute(t){
   box.innerHTML=`<div class="rt-head"><div><div class="eyebrow">Route · ${uniq.length} ${W(uniq.length,'place','places','places')}</div><h3>${r.order===false?'Where we went':'Our route'}</h3></div></div>
     <div class="rt-map" id="rtMap"><div class="map-msg">Loading the map…</div></div>
     <ol>${uniq.map((s,i)=>`<li data-i="${i}"><b>${i+1}</b><span>${esc(s[RT_LANG])}</span></li>`).join('')}</ol>
+    <div class="rt-go" id="rtGo" hidden></div>
     ${r.note?`<p class="rt-note">${esc(r.note[RT_LANG])}</p>`:''}`;
   box.hidden=false;
   box.dataset.route=t.slug;
+  const PM=placeMedia(t,uniq);box._pm=PM;
+  const go=k=>{const p=PM[k],el=$('#rtGo');if(!el)return;
+    el.innerHTML=`<div class="eyebrow">${RL.place} ${k+1}</div><h4>${esc(p.name)}</h4>`+
+      (p.photos.length||p.eps.length?`<div class="acts">${p.photos.length?`<button class="btn solid" data-pp="${k}">▶ ${RL.pl} · ${p.photos.length}</button>`:''}${p.eps.map(i=>`<button class="btn ghost" data-ep="${i}">▶ ${esc(t.eps[i][1])}</button>`).join('')}</div>`:`<p class="none">${RL.none}</p>`);
+    el.hidden=false;try{el.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}};
+  box.querySelectorAll('li').forEach((li,j)=>{const p=PM[j];li.addEventListener('click',()=>go(j));
+    if(p.photos.length||p.eps.length)li.querySelector('span').insertAdjacentHTML('beforeend',`<span class="has">${p.photos.length?`<i>${RL.ph1}</i>`:''}${p.eps.length?`<i>${RL.vd1}</i>`:''}</span>`);else li.classList.add('empty')});
+  box._go=go;
   getLeaflet().then(()=>{
     const mapEl=$('#rtMap');if(!mapEl||$('#reelRoute').dataset.route!==t.slug)return;
     mapEl.innerHTML='';
@@ -936,10 +997,44 @@ function showRoute(t){
       L.DomEvent.disableClickPropagation(b);L.DomEvent.on(b,'click',e=>{L.DomEvent.preventDefault(e);fitAll();box.querySelectorAll('li').forEach(li=>li.classList.remove('on'))});return b}});
     m.addControl(new AllCtl());
     const hl=i=>{mk.forEach((x,j)=>{const e=x.getElement();e&&e.classList.toggle('on',j===i)});box.querySelectorAll('li').forEach((li,j)=>li.classList.toggle('on',j===i))};
-    mk.forEach((x,j)=>x.on('mouseover',()=>hl(j)).on('mouseout',()=>hl(-1)).on('click',()=>{hl(j);x.openTooltip()}));
+    mk.forEach((x,j)=>x.on('mouseover',()=>hl(j)).on('mouseout',()=>hl(-1)).on('click',()=>{hl(j);x.openTooltip();box._go&&box._go(j)}));
     box.querySelectorAll('li').forEach((li,j)=>{li.onpointerenter=()=>{hl(j);mk[j].openTooltip()};li.onpointerleave=()=>{hl(-1);mk[j].closeTooltip()};li.onclick=()=>{hl(j);mk[j].openTooltip()}});
   }).catch(()=>{const el=$('#rtMap');el&&(el.innerHTML='<div class="map-msg">The map is unavailable right now</div>')});
 }
+document.addEventListener('click',async ev=>{const b=ev.target.closest('#reelRoute [data-pp]');if(!b)return;ev.preventDefault();ev.stopPropagation();
+  const p=$('#reelRoute')._pm[+b.dataset.pp];if(!p||!p.photos.length)return;
+  if(p.gslug.startsWith('g:')){document.body.style.cursor='progress';try{await loadPhotos(p.gslug)}catch(e){document.body.style.cursor='';return}document.body.style.cursor=''}
+  startShow(p.gslug,p.photos[0],null,{list:p.photos,name:p.name})},true);
+// site search
+const srch=$('#srch');
+const sNorm=x=>String(x||'').toLowerCase().replace(/ё/g,'е');
+function sKeys(q){return sNorm(q).split(/[^a-zа-я0-9]+/).filter(w=>w.length>=2).map(w=>w.length>5?w.slice(0,w.length-2):w.length>4?w.slice(0,w.length-1):w)}
+function sRun(){const q=$('#srchQ').value.trim(),ks=sKeys(q),box=$('#srchRes');if(!ks.length){box.innerHTML='';$('#srchHint').hidden=false;return}$('#srchHint').hidden=true;
+  const has=x=>{const n=sNorm(x);return ks.every(k=>n.includes(k))};const out=[];
+  TRIPS.forEach(t=>{const g=t.slides?t.slides:t.gal?t.gal.slides:[];
+    const ph=g.map((x,i)=>has(x[1]+' '+x[2])?i:-1).filter(i=>i>=0),ep=(t.eps||[]).map((e,i)=>has(e[1])?i:-1).filter(i=>i>=0);
+    const st=((t.route&&t.route.stops)||[]).some(x=>has(x[RT_LANG]));const head=has([t.title,t.place,t.country,(t.countries||[]).join(' '),t.year].join(' '));
+    const w=(head?5:0)+(st?3:0)+ep.length*2+ph.length;if(w)out.push({t,ph,ep,w,headOnly:head&&!ph.length&&!ep.length})});
+  out.sort((a,b)=>b.w-a.w);
+  box.innerHTML=out.length?`<p class="hint">${RL.found(out.length)}</p>`+out.slice(0,40).map((o,k)=>`<div class="r"><button class="pic" data-so="${o.t.slug}">${coverImg(o.t)}</button><div>
+    <h4 data-so="${o.t.slug}">${esc(o.t.title)} <span>· ${esc(o.t.year||'')} · ${esc(o.t.place||'')}</span></h4>
+    <div class="acts">${o.ph.length?`<button class="btn solid" data-sp="${k}">${RL.photosN(o.ph.length)}</button>`:''}${o.ep.slice(0,8).map(i=>`<button class="btn ghost" data-se="${o.t.slug}|${i}">▶ ${esc(o.t.eps[i][1])}</button>`).join('')}</div></div></div>`).join(''):`<p class="hint">${RL.none2}</p>`;
+  box._out=out;box._q=q}
+function srchOpen(){srch.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#srchQ').focus(),30)}
+function srchClose(){srch.hidden=true;if(reel.hidden)document.body.style.overflow=''}
+$('#srchQ').addEventListener('input',()=>{clearTimeout(sRun.t);sRun.t=setTimeout(sRun,180)});
+$('#srchX').addEventListener('click',srchClose);
+document.addEventListener('keydown',ev=>{if(!srch.hidden&&ev.key==='Escape'){ev.stopImmediatePropagation();srchClose()}},true);
+document.addEventListener('click',async ev=>{
+  if(ev.target.closest('[data-srch]')){ev.preventDefault();ev.stopPropagation();srchOpen();return}
+  if(srch.hidden||!ev.target.closest('#srch'))return;
+  const o=ev.target.closest('[data-so]'),e=ev.target.closest('[data-se]'),p=ev.target.closest('[data-sp]');if(!o&&!e&&!p)return;
+  ev.preventDefault();ev.stopPropagation();srchClose();
+  if(o){await openTrip(o.dataset.so);return}
+  if(e){const [sl,i]=e.dataset.se.split('|');await openTrip(sl);playEp(sl,+i);return}
+  const r=$('#srchRes')._out[+p.dataset.sp],t=r.t;await openTrip(t.slug);
+  const gs=t.slides?t.slug:'g:'+t.slug;if(!t.slides){document.body.style.cursor='progress';try{await loadPhotos(gs)}catch(x){document.body.style.cursor='';return}document.body.style.cursor=''}
+  startShow(gs,r.ph[0],null,{list:r.ph,name:$('#srchRes')._q})},true);
 // world map of trips (d3-geo + world-atlas, loaded when the section comes near)
 const EN={'Италия':'Italy','Великобритания':'United Kingdom','Ирландия':'Ireland','Чехия':'Czechia','Австрия':'Austria','Испания':'Spain','Португалия':'Portugal',
   'Китай':'China','Франция':'France','Греция':'Greece','Норвегия':'Norway','Россия':'Russia','Швейцария':'Switzerland','Дания':'Denmark','Германия':'Germany','Лихтенштейн':'Liechtenstein',
