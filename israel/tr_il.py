@@ -1,5 +1,13 @@
 # RU -> EN strings for the English version of "Наш Израиль". Add new strings here; build fails listing missing ones.
 D = {
+ 'Тель-Авив, сентябрь 2024': 'Tel Aviv, September 2024',
+ 'Сентябрьская прогулка по Тель-Авиву: новые небоскрёбы среди старых домов, уличное кафе и кувшинки.': 'A September walk around Tel Aviv: new skyscrapers among old buildings, a street café and water lilies.',
+ 'Новая башня': 'A new tower',
+ 'Оля у небоскрёба': 'Olya by the skyscraper',
+ 'Небоскрёб и старые дома': 'A skyscraper and old buildings',
+ 'В уличном кафе': 'At a street café',
+ 'Воробей на стуле': 'A sparrow on a chair',
+
  'Поляна в лесу': 'A clearing in the woods',
  'Рожковое дерево': 'A carob tree',
  'Весенний склон': 'A spring hillside',
