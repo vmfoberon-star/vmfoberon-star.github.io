@@ -188,6 +188,9 @@ body.tvmode .show .home-btn{opacity:0;transition:opacity .3s}body.tvmode .show:h
 .ch-head p{margin:6px 0 0;color:#CFCAC0;max-width:60ch}
 .ch .eps{padding:0}
 html.big body{zoom:1.15}
+.btn.wa{border-color:#25D366;color:#8BE8AE}.btn.wa:hover{background:#25D366;color:#0D0E10}
+.bar .in{position:relative}.yrbtn{all:unset;cursor:pointer;font-family:var(--cond);font-size:14px;letter-spacing:.08em;color:var(--amber);white-space:nowrap}.yrbtn:hover{color:var(--paper)}
+.yrdrop{position:absolute;z-index:30;top:100%;left:0;right:0;margin-top:1px;background:rgba(13,14,16,.97);border:1px solid var(--rule);border-radius:0 0 8px 8px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px}.yrdrop a{font-family:var(--cond);font-size:16px;letter-spacing:.06em;color:var(--paper);text-decoration:none;padding:6px 12px;border:1px solid var(--rule);border-radius:999px}.yrdrop a:hover{border-color:var(--amber);color:var(--amber)}
 .show-res{position:absolute;z-index:6;left:50%;top:calc(env(safe-area-inset-top,0px) + 120px);transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:rgba(13,14,16,.85);border:1px solid var(--amber);border-radius:8px;padding:10px 14px;color:var(--paper);font-size:15px;max-width:92vw}
 .show-res button{all:unset;cursor:pointer;font-family:var(--cond);letter-spacing:.08em;text-transform:uppercase;font-size:13.5px;padding:7px 12px;border-radius:4px;border:1px solid rgba(238,234,226,.4)}.show-res button.go{background:var(--amber);color:#0D0E10;border-color:var(--amber)}
 #vidSec .ch-head h3::before,#phSec .ch-head h3::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.4em;border-radius:50%;background:var(--amber);vertical-align:.12em}
@@ -445,6 +448,7 @@ html.lite .bar{background:var(--ink)}html.lite .show .bg{display:none}html.lite 
       <a class="btn ghost" href="#about">About us</a>
       <button class="btn ghost" id="bestOpen" type="button">★ Best shots</button>
       <button class="btn ghost" id="bestShareBtn" type="button" title="Send a link to the best shots">⤴ Send</button>
+      <button class="btn ghost wa" data-wa="site" type="button" title="Send the site link on WhatsApp">WhatsApp</button>
       <button class="btn ghost" id="tvOpen" type="button" style="display:none">📺 On the TV</button>
     </div>
     <div class="dots" id="dots"></div>
@@ -645,7 +649,10 @@ $('#feature').innerHTML=`
 
 // index + chapters
 const groups=[];TRIPS.forEach(t=>{const y=t.year||'Undated';let g=groups.find(g=>g.y===y);if(!g)groups.push(g={y,trips:[]});g.trips.push(t)});
-$('#yearNav').innerHTML=`<a href="#map">Map</a><a href="#stats">Numbers</a><a href="#timeline">Timeline</a>`+groups.map(g=>`<a href="#y${g.y}">${g.y}</a>`).join('');
+$('#yearNav').innerHTML=`<a href="#map">Map</a><a href="#stats">Numbers</a><a href="#timeline">Timeline</a>`+`<button class="yrbtn" type="button" aria-expanded="false">${document.documentElement.lang==='en'?'Years ▾':'Годы ▾'}</button>`;
+(()=>{const d=document.createElement('div');d.className='yrdrop';d.hidden=true;d.innerHTML=groups.map(g=>`<a href="#y${g.y}">${g.y}</a>`).join('');$('.bar .in').appendChild(d);const b=$('.yrbtn');
+  const set=v=>{d.hidden=!v;b.setAttribute('aria-expanded',v)};b.addEventListener('click',e=>{e.stopPropagation();set(d.hidden)});d.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  document.addEventListener('click',e=>{if(!d.hidden&&!e.target.closest('.yrdrop'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
 $('#chapters').innerHTML=groups.map(g=>`
 <section class="chapter gut" id="y${g.y}"><div class="in">
   <div class="chap-head"><h2>${g.y}</h2><span>${g.trips.map(t=>esc(t.title)).join(' · ')}</span></div>
@@ -697,7 +704,7 @@ window.addEventListener('popstate',()=>{const h=location.hash.slice(1);
   if(!(history.state&&history.state.ov)&&(!show.hidden||!player.hidden)){if(!show.hidden)closeShow(true);if(!player.hidden)closePlayer(true);return}
   if(TRIPS.some(t=>t.slug===h)){if(reel.hidden||reel.dataset.trip!==h)openTripNoPush(h)} else closeTrip(true)});
 function openTripNoPush(slug){history.replaceState({trip:slug},'','#'+slug);openTrip(slug)}
-const shareBtn=`<button class="btn ghost" data-share>Share</button>`;
+const shareBtn=`<button class="btn ghost wa" data-wa="trip" type="button">WhatsApp</button><button class="btn ghost" data-share>Share</button>`;
 function toast(msg){const el=$('#toast');el.textContent=msg;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
 async function shareTrip(slug){const t=slug==='best'?BEST:TRIPS.find(x=>x.slug===slug);
   const url=/github\.io$/.test(location.hostname)?`${location.origin}/en/t/${slug}/`:`${location.origin}${location.pathname}#${slug}`;
@@ -1023,6 +1030,15 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('#reelRou
   const p=$('#reelRoute')._pm[+b.dataset.pp];if(!p||!p.photos.length)return;
   if(p.gslug.startsWith('g:')){document.body.style.cursor='progress';try{await loadPhotos(p.gslug)}catch(e){document.body.style.cursor='';return}document.body.style.cursor=''}
   startShow(p.gslug,p.photos[0],null,{list:p.photos,name:p.name})},true);
+// WhatsApp sharing
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-wa]');if(!b)return;ev.preventDefault();ev.stopPropagation();
+  const en=document.documentElement.lang==='en',o=/github\.io$/.test(location.hostname)?location.origin:'https://vmfoberon-star.github.io',pre=en?'/en':'';
+  const big=en?'We recommend watching on a big screen — a computer or a TV.':'Советуем смотреть на большом экране — на компьютере или телевизоре.';
+  let txt;if(b.dataset.wa==='trip'&&reel.dataset.trip){const t=TRIPS.find(x=>x.slug===reel.dataset.trip);
+    txt=`${t.title}${t.year?', '+t.year:''} — ${t.place}\n${o}${pre}/t/${t.slug}/\n\n${en?'The whole site':'Весь сайт'}: ${o}${pre}/\n\n${big}`}
+  else txt=en?`Our Travels — films and photos since 2003:\n${o}/en/\n\nOur Israel — trips around the country and concerts:\n${o}/israel/en/\n\n${big}`
+    :`Наши путешествия — фильмы и фото с 2003 года:\n${o}/\n\n«Наш Израиль» — поездки по стране и концерты:\n${o}/israel/\n\n${big}`;
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')},true);
 // larger text (A+)
 (function(){const H=document.documentElement;const set=v=>{H.classList.toggle('big',v);document.querySelectorAll('[data-fs]').forEach(b=>b.textContent=v?'A−':'A+');try{localStorage.setItem('bigText',v?'1':'0')}catch(e){}};
   let v=false;try{v=localStorage.getItem('bigText')==='1'}catch(e){}set(v);
