@@ -1,5 +1,15 @@
 # RU -> EN strings for the English version of "Наш Израиль". Add new strings here; build fails listing missing ones.
 D = {
+ 'Поляна в лесу': 'A clearing in the woods',
+ 'Рожковое дерево': 'A carob tree',
+ 'Весенний склон': 'A spring hillside',
+ 'Фонтаны в парке': 'Fountains in the park',
+ 'У фонтанов': 'By the fountains',
+ 'Модиин, жилой квартал': 'Modiin, a residential quarter',
+ 'Дома на склоне': 'Houses on the hillside',
+ 'Парк и новые дома': 'The park and new buildings',
+ 'Вид на Модиин сверху': 'A view over Modiin',
+
  'Гиват-ха-Прахим и Кейсария с Инной и Лёней': 'Givat HaPrahim and Caesarea with Inna and Lyonya',
  'Эйн-Карем с семьей А. Матлюка': "Ein Karem with A. Matlyuk's family",
  'Музей Ралли с Инной и Лёней': 'The Ralli Museum with Inna and Lyonya',
