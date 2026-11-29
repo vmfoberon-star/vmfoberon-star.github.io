@@ -1,4 +1,12 @@
 D={
+ 'Росписи собора Орвьето': 'Frescoes of Orvieto Cathedral',
+ 'На стене крепости': 'On the fortress wall',
+ 'Вид на Монтальчино': 'A view of Montalcino',
+ 'Оля среди кипарисов': 'Olya among the cypresses',
+ 'Улица Сан-Джиминьяно': 'A street in San Gimignano',
+ 'Рафаэль в галерее Уффици': 'Raphael in the Uffizi',
+ 'Окно Палаццо Веккьо': 'A window of the Palazzo Vecchio',
+
  'Барочные росписи церкви': 'Baroque church frescoes',
  'Скульптура в галерее Боргезе': 'A sculpture in the Borghese Gallery',
  'Зал галереи Боргезе': 'A hall of the Borghese Gallery',
