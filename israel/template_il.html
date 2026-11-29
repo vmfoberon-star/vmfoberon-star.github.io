@@ -83,6 +83,7 @@ img{max-width:100%;display:block}
 .tnav{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:10px 0 60px;border-top:1px solid var(--rule)}.tnav button{all:unset;cursor:pointer;display:grid;gap:3px;border:1px solid var(--rule);border-radius:5px;padding:12px 16px;background:var(--ink-2)}.tnav button:hover{border-color:var(--stone)}.tnav .nx{text-align:right}.tnav .k{font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--stone);font-size:13px}.tnav b{font:italic 600 1.25rem/1.1 var(--serif)}.tnav small{color:var(--muted)}
 .gsub{margin-top:26px}.gsub>h3.gh2{font-family:var(--cond);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-size:1.05rem;margin:0 0 14px;border-bottom:1px solid var(--rule);padding-bottom:8px}
 html.big body{zoom:1.15}
+.wabtn{all:unset;cursor:pointer;font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;font-size:14px;border:1px solid #25D366;color:#8BE8AE;padding:8px 14px;border-radius:3px}.wabtn:hover{background:#25D366;color:var(--ink)}.wa-row{margin:18px 0 0}#trip .top .tb{display:flex;gap:10px;align-items:center}#trip .top .wabtn{padding:6px 12px}
 #ssR{position:absolute;z-index:6;left:50%;top:calc(env(safe-area-inset-top,0px) + 60px);transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:rgba(16,15,13,.88);border:1px solid var(--stone);border-radius:8px;padding:10px 14px;font-size:15px;max-width:92vw}#ssR button{all:unset;cursor:pointer;font-family:var(--cond);letter-spacing:.08em;text-transform:uppercase;font-size:13.5px;padding:7px 12px;border-radius:4px;border:1px solid var(--rule)}#ssR button.go{background:var(--stone);color:var(--ink)}
 .cgroup>h3.gh{font:italic 600 1.7rem/1.1 var(--serif);margin:34px 0 0;color:var(--paper)}
 #srch{position:fixed;inset:0;z-index:70;background:rgba(16,15,13,.97);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 60px}#srch .in{max-width:880px;margin:0 auto;display:grid;gap:16px}
@@ -159,6 +160,7 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important;tran
     <h1>Наш Израиль</h1>
     <p>Страна, где мы живём: поездки от Голан до Эйлата, прогулки по Иерусалиму и Модиину, концерты и музыкальные вечера.</p>
     <div class="stats" id="stats"></div>
+    <p class="wa-row"><button class="wabtn" type="button" data-wa="site">WhatsApp</button></p>
   </div>
 </section>
 
@@ -187,7 +189,7 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important;tran
 <footer class="gut"><div class="in">Ольга и Владимир Фронтон · <a href="../">Наши путешествия по миру</a></div></footer>
 
 <div id="trip" hidden role="dialog" aria-modal="true" aria-labelledby="tT">
-  <div class="top gut"><span class="eyebrow" id="tR"></span><button class="x" id="tX" type="button">← Назад</button></div>
+  <div class="top gut"><span class="eyebrow" id="tR"></span><span class="tb"><button class="wabtn" type="button" data-wa="trip">WhatsApp</button><button class="x" id="tX" type="button">← Назад</button></span></div>
   <div class="gut"><div class="in">
     <h2 id="tT"></h2><div class="pl" id="tP"></div><p class="bl" id="tB"></p>
     <div id="tV"></div>
@@ -275,6 +277,14 @@ addEventListener('hashchange',route);route();
  const G=$('#monthG');for(const t of L.slice(0,8)){const c=el('button','card');c.type='button';c.onclick=()=>{location.hash='t-'+t.id};const ph=el('div','ph');ph.append(img(coverOf(t),''),el('span','tag',t.y));const n=y-+t.s.slice(0,4);
   c.append(ph,el('span','nt',en?n+(n==1?' year ago':' years ago'):n+' '+(n%10==1&&n%100!=11?'год':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'года':'лет')+' назад'),el('h3',null,t.t));G.append(c)}
  $('#month').hidden=false})();
+// WhatsApp sharing
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-wa]');if(!b)return;ev.preventDefault();
+ const en=/^en/.test(document.documentElement.lang),o=/github\.io$/.test(location.hostname)?location.origin:'https://vmfoberon-star.github.io',il=en?'/israel/en/':'/israel/',main=en?'/en/':'/';
+ const big=en?'We recommend watching on a big screen — a computer or a TV.':'Советуем смотреть на большом экране — на компьютере или телевизоре.';
+ const h=location.hash,t=b.dataset.wa==='trip'&&h.startsWith('#t-')?D.trips.find(x=>x.id===h.slice(3)):null;let txt;
+ if(t)txt=`${t.t}, ${t.y} — ${t.p}\n${o}${il}#t-${t.id}\n\n${en?'The whole site':'Весь сайт'}: ${o}${il}\n\n${big}`;
+ else txt=en?`Our Israel — trips around the country, walks and concerts:\n${o}${il}\n\nOur Travels around the world:\n${o}${main}\n\n${big}`:`«Наш Израиль» — поездки по стране, прогулки и концерты:\n${o}${il}\n\nНаши путешествия по миру:\n${o}${main}\n\n${big}`;
+ window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')});
 // larger text (A+)
 (()=>{const H=document.documentElement;const set=v=>{H.classList.toggle('big',v);document.querySelectorAll('[data-fs]').forEach(b=>b.textContent=v?'A−':'A+');try{localStorage.setItem('bigText',v?'1':'0')}catch(_){}};
  let v=false;try{v=localStorage.getItem('bigText')==='1'}catch(_){}set(v);document.addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(!b)return;e.preventDefault();set(!H.classList.contains('big'))})})();

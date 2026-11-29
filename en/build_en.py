@@ -58,6 +58,7 @@ UI = [
  ('aria-label="На главную страницу">← На главную</button>', 'aria-label="Back to the home page">← Home</button>'),
  ('aria-label="Вернуться назад">← Назад</button>', 'aria-label="Back to the previous page">← Back</button>'),
  ('data-fs title="Крупный шрифт">A+</a>', 'data-fs title="Larger text">A+</a>'),
+ ('title="Отправить ссылку на сайт в WhatsApp">WhatsApp</button>', 'title="Send the site link on WhatsApp">WhatsApp</button>'),
  ('<h2 id="annTitle">Годовщины</h2><p>где мы были 5, 10, 15, 20 лет назад</p>', '<h2 id="annTitle">Anniversaries</h2><p>where we were 5, 10, 15, 20 years ago</p>'),
  ('<a class="lang" href="#" data-srch title="Поиск по сайту">ПОИСК</a>', '<a class="lang" href="#" data-srch title="Search the site">SEARCH</a>'),
  ('aria-label="Поиск"><div class="in"><div class="top"><input id="srchQ" type="search" placeholder="Город, место, страна…" autocomplete="off"><button class="x" id="srchX" aria-label="Закрыть">×</button></div><p class="hint" id="srchHint">Например: Флоренция, замок, собор, озеро</p>', 'aria-label="Search"><div class="in"><div class="top"><input id="srchQ" type="search" placeholder="City, place, country…" autocomplete="off"><button class="x" id="srchX" aria-label="Close">×</button></div><p class="hint" id="srchHint">For example: Florence, castle, cathedral, lake</p>'),
