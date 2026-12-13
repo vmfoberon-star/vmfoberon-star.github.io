@@ -142,6 +142,7 @@ footer a{color:var(--stone)}
 html.lite *,html.lite *::before,html.lite *::after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html.lite .bar{background:var(--ink)}html.lite #ss .fr img.on{transform:none}
 @media (prefers-reduced-motion:reduce){.slides img{transition:none}.card img{transition:none}}
 .rnav{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:12px 0;margin:16px 0 -8px;position:sticky;top:var(--barH,64px);z-index:15;background:rgba(16,15,13,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}.rnav::-webkit-scrollbar{display:none}.rnav button{all:unset;cursor:pointer;flex:none;border:1px solid var(--rule);border-radius:999px;padding:9px 16px;font-size:1rem;color:var(--paper);background:var(--ink-2);white-space:nowrap}.rnav button b{color:var(--stone);font-weight:600;margin-left:6px}.rnav button:hover,.rnav button:focus-visible{border-color:var(--stone)}[id^=r-]{scroll-margin-top:90px}
+#flw>.yrs,#flw>.rnav{margin-left:max(16px,env(safe-area-inset-left,0px),calc((100% - 1240px)/2));margin-right:max(16px,env(safe-area-inset-right,0px),calc((100% - 1240px)/2))}#flw>.yrs{margin-top:28px}
 </style>
 </head>
 <body>
@@ -165,9 +166,11 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important;tran
 </section>
 
 <main>
+<div id="flw">
 <section id="news" class="chap gut" hidden><div class="in"><span class="eyebrow" id="newsN"></span><h2>Новое на сайте</h2><div class="grid newsg" id="newsG"></div></div></section>
 <section id="month" class="chap gut" hidden><div class="in"><span class="eyebrow" id="monthN"></span><h2 id="monthH">В этом месяце в разные годы</h2><div class="grid newsg" id="monthG"></div></div></section>
 <section id="trips" class="gut"><div class="in" id="regions"></div></section>
+</div>
 <section id="best" class="chap gut"><div class="in">
   <span class="eyebrow" id="bestN"></span><h2>Лучшие фото</h2>
   <button class="ssbtn" type="button" id="bestSS">▶&nbsp; Слайд-шоу с музыкой</button>
@@ -220,7 +223,7 @@ function img(src,alt){const i=el('img');i.loading='lazy';i.alt=alt||'';i.src=src
  const nv=D.trips.reduce((a,t)=>a+t.v.length,0),np=D.trips.reduce((a,t)=>a+(t.g||[]).length,0);
  const st=$('#stats');[[D.trips.length,'поездок'],[nv,'фильмов'],[D.concerts.length,'концертов']].concat(np?[[np,'фото']]:[]).forEach(([n,l])=>{const s=el('span');const b=el('b',null,n);s.append(b,l);st.append(s)})})();
 // regions
-(()=>{const R=$('#regions');const NV={jer:'Иерусалим',ta:'Тель-Авив и Яффо',north:'Север',center:'Центр',south:'Юг',guests:'С гостями'};const nav=el('nav','rnav');const sb=()=>document.documentElement.style.setProperty('--barH',(document.querySelector('.bar')?.offsetHeight||64)+'px');sb();addEventListener('resize',sb);nav.setAttribute('aria-label','Районы');R.append(nav);for(const [key,name] of D.regions){const ts=D.trips.filter(t=>t.r===key).sort((a,b)=>b.s.localeCompare(a.s));if(!ts.length)continue;
+(()=>{const R=$('#regions');const NV={jer:'Иерусалим',ta:'Тель-Авив и Яффо',north:'Север',center:'Центр',south:'Юг',guests:'С гостями'};const nav=el('nav','rnav');const sb=()=>document.documentElement.style.setProperty('--barH',(document.querySelector('.bar')?.offsetHeight||64)+'px');sb();addEventListener('resize',sb);nav.setAttribute('aria-label','Районы');$('#flw').insertBefore(nav,$('#news'));for(const [key,name] of D.regions){const ts=D.trips.filter(t=>t.r===key).sort((a,b)=>b.s.localeCompare(a.s));if(!ts.length)continue;
  const sec=el('div','chap');sec.id='r-'+key;sec.append(el('span','eyebrow',ts.length+' '+(ts.length==1?'поездка':ts.length<5?'поездки':'поездок')),el('h2',null,name));const g=el('div','grid');
  for(const t of ts){const c=el('button','card');c.type='button';c.dataset.id=t.id;c.onclick=()=>{location.hash='t-'+t.id};const ph=el('div','ph');ph.append(img(coverOf(t),''),el('span','tag',t.y));{const k=el('span','kinds');if((t.g||[]).length)k.append(el('i',null,IL.ph));if(t.v.length)k.append(el('i',null,IL.vd));ph.append(k)}c.append(ph,el('h3',null,t.t),el('div','pl',t.p));g.append(c)}
  sec.append(g);R.append(sec);const b=el('button');b.type='button';b.append(NV[key]||name,el('b',null,ts.length));b.onclick=()=>{const H=document.documentElement,y=sec.getBoundingClientRect().top+scrollY-(document.querySelector('.bar')?.offsetHeight||70)-nav.offsetHeight-12;H.style.scrollBehavior='auto';scrollTo(0,y);H.style.scrollBehavior=''};nav.append(b)}})();
@@ -292,7 +295,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-wa]');if
 (()=>{const R=$('#regions'),ys=[...new Set(D.trips.map(t=>t.s.slice(0,4)))].sort();const w=el('div','yrs');w.append(el('span','lbl',IL.yrs));
  const set=y=>{w.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===y));R.querySelectorAll('.card[data-id]').forEach(c=>{const t=D.trips.find(x=>x.id===c.dataset.id);c.hidden=!!y&&t.s.slice(0,4)!==y});
   R.querySelectorAll('.gsub').forEach(s=>{s.hidden=![...s.querySelectorAll('.card')].some(c=>!c.hidden)});R.querySelectorAll('.chap').forEach(s=>{s.hidden=![...s.querySelectorAll('.card')].some(c=>!c.hidden)})};
- const mk=(y,lab)=>{const b=el('button',null,lab);b.type='button';b.dataset.y=y;b.onclick=()=>set(y);w.append(b)};mk('',IL.all);ys.forEach(y=>mk(y,y));R.insertBefore(w,R.querySelector('.rnav'));set('')})();
+ const mk=(y,lab)=>{const b=el('button',null,lab);b.type='button';b.dataset.y=y;b.onclick=()=>{set(y);const f=[...R.querySelectorAll('.chap')].find(c=>!c.hidden);if(f){const H=document.documentElement,nv=document.querySelector('#flw .rnav');H.style.scrollBehavior='auto';scrollTo(0,f.getBoundingClientRect().top+scrollY-(document.querySelector('.bar')?.offsetHeight||70)-(nv?nv.offsetHeight:0)-12);H.style.scrollBehavior=''}};w.append(b)};mk('',IL.all);ys.forEach(y=>mk(y,y));$('#flw').insertBefore(w,$('#flw .rnav'));set('')})();
 // site search
 (()=>{const S=$('#srch'),Q=$('#srchQ'),O=$('#srchR');const nz=x=>String(x||'').toLowerCase().replace(/ё/g,'е');
  const keys=q=>nz(q).split(/[^a-zа-я0-9]+/).filter(w=>w.length>=2).map(w=>w.length>5?w.slice(0,w.length-2):w.length>4?w.slice(0,w.length-1):w);
