@@ -4,6 +4,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 BASE = 'https://vmfoberon-star.github.io'
 FONTS = '/home/claude/travel/yt/fonts'
+if not os.path.isdir(FONTS): FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yt', 'fonts')
 F = lambda n, s: ImageFont.truetype(f'{FONTS}/{n}.ttf', s)
 GOLD = (226, 176, 74)
 SITE_TITLE = 'Наши путешествия — Ольга и Владимир Фронтон'
@@ -48,13 +49,27 @@ def og_image(im, title, sub, out, label='ОЛЬГА И ВЛАДИМИР ФРОН
 
 
 def icons():
-    for size, name in [(64, 'favicon.png'), (180, 'apple-touch-icon.png'), (512, 'icon-512.png')]:
+    # m = margin of the gold ring; the 'maskable' icon keeps it inside the safe circle Android crops to
+    for size, name, m in [(64, 'favicon.png', .08), (180, 'apple-touch-icon.png', .08), (192, 'icon-192.png', .08), (512, 'icon-512.png', .08),
+                          (512, 'icon-maskable-512.png', .2)]:
         S = size * 4
         im = Image.new('RGB', (S, S), (13, 14, 16)); d = ImageDraw.Draw(im)
-        d.ellipse((S * .08, S * .08, S * .92, S * .92), outline=GOLD, width=max(4, S // 28))
-        f = F('cormorant-garamond-500-italic', int(S * .62))
-        d.text((S / 2, S / 2 + S * .02), 'Ф', font=f, fill=GOLD, anchor='mm')
+        d.ellipse((S * m, S * m, S * (1 - m), S * (1 - m)), outline=GOLD, width=max(4, int(S * (1 - 2 * m) / .84) // 28))
+        f = F('cormorant-garamond-500-italic', int(S * .62 * (1 - 2 * m) / .84))
+        d.text((S / 2, S / 2 + S * .02 * (1 - 2 * m) / .84), 'Ф', font=f, fill=GOLD, anchor='mm')
         im.resize((size, size), Image.LANCZOS).save(f'site/{name}')
+    manifest('site/manifest.webmanifest', 'Наши путешествия — Ольга и Владимир Фронтон', 'Путешествия', 'ru', '/', SITE_DESC, '')
+
+
+def manifest(path, name, short, lang, start, desc, root):
+    # makes the site installable: 'Add to Home screen' / 'Install app' opens it full screen with its own icon
+    import json
+    ic = [dict(src=f'{root}icon-192.png', sizes='192x192', type='image/png', purpose='any'),
+          dict(src=f'{root}icon-512.png', sizes='512x512', type='image/png', purpose='any'),
+          dict(src=f'{root}icon-maskable-512.png', sizes='512x512', type='image/png', purpose='maskable')]
+    json.dump(dict(id=start, name=name, short_name=short, lang=lang, dir='ltr', description=desc, start_url=start, scope=start,
+                   display='standalone', orientation='any', background_color='#0D0E10', theme_color='#0D0E10', icons=ic),
+              open(path, 'w'), ensure_ascii=False, indent=1)
 
 
 HEAD = '''<!doctype html>
@@ -77,6 +92,11 @@ HEAD = '''<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="{root}favicon.png">
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
+<link rel="manifest" href="{root}manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Путешествия">
 <link rel="canonical" href="{url}">
 '''
 

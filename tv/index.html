@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0D0E10">
+<title>Наши путешествия — ТВ</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Oswald:wght@400;500&family=Golos+Text:wght@400;500&display=swap">
+<style>
+/* TV layout: everything in rem, 1rem = 1/54 of the screen height (20px on 1080p), so it reads the same on 1080p, 4K and the TV browser's small CSS viewport. Safe margins 5%. */
+:root{--ink:#0D0E10;--ink2:#17191C;--ink3:#25282D;--paper:#F2EEE6;--muted:#BDB7AC;--amber:#E2B04A;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Golos Text",system-ui,sans-serif;--cond:"Oswald",system-ui,sans-serif}
+html{font-size:calc(100vh / 54);background:var(--ink);color:var(--paper)}
+@media (max-aspect-ratio:16/10){html{font-size:calc(100vw / 96)}}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.35rem/1.4 var(--sans);background:var(--ink);overflow:hidden;height:100vh;cursor:default}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#menu{display:flex;align-items:center;gap:.6rem;padding:2.4rem 5vw 1rem;flex:none;position:relative;z-index:3}
+#menu .brand{font:italic 600 2.1rem/1 var(--serif);color:var(--amber);margin-right:2rem;white-space:nowrap}
+.mi{font:500 1.4rem/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;padding:.75rem 1.3rem;border-radius:2rem;color:var(--muted)}
+.mi.cur{color:var(--paper);background:var(--ink3)}
+#view{flex:1;overflow:hidden;position:relative}
+#scroll{position:absolute;inset:0;overflow:hidden;padding:0 0 6rem}
+.f{outline:none;transition:transform .15s,box-shadow .15s,background .15s}
+.f:focus{box-shadow:0 0 0 .3rem var(--amber),0 .6rem 2rem rgba(0,0,0,.6);z-index:2}
+.mi.f:focus,.btn.f:focus,.opt.f:focus{background:var(--amber);color:#16130B;box-shadow:none}
+/* hero */
+.hero{position:relative;height:30rem;margin:0 0 1.5rem}
+.hero .bg{position:absolute;inset:-8rem 0 0 0;background:#000 center/cover no-repeat}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,14,16,.96) 0%,rgba(13,14,16,.75) 38%,rgba(13,14,16,.1) 75%),linear-gradient(0deg,var(--ink) 0%,rgba(13,14,16,0) 35%)}
+.hero .tx{position:absolute;left:5vw;bottom:2rem;right:5vw;max-width:76rem}
+.eyebrow{font:500 1.15rem/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:.9rem}
+h1{font:italic 600 4.6rem/1 var(--serif);margin:0 0 .7rem}
+.place{color:var(--muted);font-size:1.4rem;margin-bottom:.9rem}
+.blurb{font-size:1.3rem;color:#DDD7CC;max-width:48rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 1.4rem}
+.btns{display:flex;gap:1rem}
+.btn{font:500 1.35rem/1 var(--cond);letter-spacing:.05em;padding:1rem 1.7rem;border-radius:.5rem;background:rgba(255,255,255,.12);white-space:nowrap}
+.btn.main{background:var(--paper);color:#111}
+/* rows of cards */
+.row{margin:0 0 2rem}
+.row h2{font:500 1.35rem/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 5vw 1rem}
+.strip{display:flex;gap:1.4rem;padding:.6rem 5vw 1rem;overflow:hidden;scroll-padding:0 5vw}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6rem 1.4rem;padding:.6rem 5vw 1rem}
+.card{flex:none;width:15.6rem;text-align:left;border-radius:.6rem;background:var(--ink2);overflow:hidden}
+.grid .card{width:auto}
+.card .im{aspect-ratio:16/9;background:var(--ink3) center/cover no-repeat;position:relative}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card .im b{position:absolute;right:.5rem;bottom:.5rem;font:500 1rem/1 var(--cond);background:rgba(0,0,0,.75);padding:.3rem .5rem;border-radius:.3rem}
+.card .cap{padding:.7rem .9rem .9rem}
+.card .t{font-weight:500;font-size:1.3rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .s{font-size:1.05rem;color:var(--muted);margin-top:.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.wide{width:20rem}
+.card.film{width:19rem}
+.card:focus{transform:scale(1.06)}
+.page{padding:1rem 0 0}
+.page>h1{margin:0 5vw .4rem;font-size:3.6rem}
+.page>.place{margin:0 5vw 1.2rem}
+/* auto show setup */
+.setup{padding:1rem 5vw}
+.setup h1{font-size:3.6rem}
+.og{display:flex;align-items:center;gap:1rem;margin:0 0 1.3rem}
+.og .lb{width:11rem;color:var(--muted);font-size:1.3rem}
+.opt{font:500 1.3rem/1 var(--cond);letter-spacing:.04em;padding:.85rem 1.4rem;border-radius:2rem;background:var(--ink3);color:var(--muted)}
+.opt.on{background:var(--paper);color:#111}
+.go{margin-top:1.6rem;font-size:1.6rem;padding:1.2rem 2.4rem}
+.hint{color:var(--muted);font-size:1.15rem;margin-top:1.6rem}
+#autoInfo{margin-left:1.6rem}
+/* full-screen layers */
+.layer{position:fixed;inset:0;background:#000;z-index:10}
+#show img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.1s ease}
+#show img.on{opacity:1}
+.hud{position:absolute;left:0;right:0;bottom:0;padding:5rem 5vw 3rem;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));transition:opacity .5s}
+.hud.off{opacity:0}
+.hud .k{font:500 1.15rem/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:.6rem}
+.hud .c{font:italic 600 2.6rem/1.1 var(--serif)}
+.hud .m{display:flex;gap:2rem;margin-top:.8rem;color:var(--muted);font-size:1.15rem}
+.bar{height:.3rem;background:rgba(255,255,255,.2);margin-top:1rem;border-radius:.2rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--amber)}
+.state{position:absolute;top:4rem;right:5vw;font:500 1.4rem/1 var(--cond);background:rgba(0,0,0,.6);padding:.7rem 1.1rem;border-radius:.4rem}
+#player .box{position:absolute;inset:0}
+#player .box iframe,#player #ytp{width:100%;height:100%;border:0;pointer-events:none}
+#card .bg{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:.55}
+#card .tx{position:absolute;left:8vw;bottom:12vh;right:8vw}
+#card h1{font-size:6rem}
+#card .place{font-size:1.8rem;color:#E6E0D6}
+#msg{display:grid;place-items:center;text-align:center;background:var(--ink)}
+#msg h1{color:var(--amber)}
+#msg p{color:var(--muted);font-size:1.5rem}
+#toast{position:fixed;left:50%;top:3rem;transform:translateX(-50%);background:var(--paper);color:#111;font-weight:500;padding:.9rem 1.6rem;border-radius:.5rem;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;font-size:1.3rem}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <nav id="menu" aria-label="Меню">
+    <span class="brand">Наши путешествия</span>
+    <button class="mi f" data-go="home" data-k="m-home">Главная</button>
+    <button class="mi f" data-go="trips" data-k="m-trips">Поездки</button>
+    <button class="mi f" data-go="photos" data-k="m-photos">Фотографии</button>
+    <button class="mi f" data-go="films" data-k="m-films">Фильмы</button>
+    <button class="mi f" data-go="auto" data-k="m-auto">Автопоказ</button>
+  </nav>
+  <main id="view"><div id="scroll"></div></main>
+</div>
+<div id="show" class="layer" hidden>
+  <img alt=""><img alt="">
+  <div class="hud"><div class="k" id="sTrip"></div><div class="c" id="sCap"></div>
+    <div class="m"><span id="sCnt"></span><span>◀ ▶ листать · OK пауза · ▲ музыка · Назад выход</span></div></div>
+  <div class="state" id="sState" hidden></div>
+</div>
+<div id="player" class="layer" hidden>
+  <div class="box"><div id="ytp"></div></div>
+  <div class="hud"><div class="k" id="pTrip"></div><div class="c" id="pTitle"></div>
+    <div class="bar"><i id="pBar"></i></div>
+    <div class="m"><span id="pCnt"></span><span id="pTime"></span><span>◀ ▶ фильмы · OK пауза · ▲ звук · Назад выход</span></div></div>
+  <div class="state" id="pState" hidden></div>
+</div>
+<div id="card" class="layer" hidden><div class="bg"></div><div class="tx"><div class="eyebrow" id="cY"></div><h1 id="cT"></h1><div class="place" id="cP"></div></div></div>
+<div id="msg" class="layer"><div><h1>Наши путешествия</h1><p id="msgT">Загрузка…</p><button class="btn main f" id="msgRetry" hidden>Повторить</button></div></div>
+<audio id="audio" loop preload="none"></audio>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const V='__V__';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=(n,a,b,c)=>{const t=n%10,h=n%100;return n+' '+(t==1&&h!=11?a:t>=2&&t<=4&&(h<10||h>=20)?b:c)};
+const secs=d=>d.split(':').map(Number).reduce((a,b)=>a*60+b,0);
+const hm=s=>{const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?`${h} ч ${m} мин`:`${m} мин`};
+const mmss=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const nf=n=>pl(n,'фильм','фильма','фильмов'), np=n=>n+' фото';
+const ytThumb=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+let CAT=null,TR={},catAt=0;
+const prefs=(()=>{let p={};try{p=JSON.parse(localStorage.getItem('tvprefs')||'{}')}catch(e){}return Object.assign({what:'all',order:'old',rep:'no',sec:'6'},p)})();
+const savePrefs=()=>{try{localStorage.setItem('tvprefs',JSON.stringify(prefs))}catch(e){}};
+function toast(t,ms){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),ms||3000)}
+function fetchJSON(u,opt){const c=new AbortController();const tm=setTimeout(()=>c.abort(),15000);
+  return fetch(u,Object.assign({signal:c.signal},opt||{})).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).finally(()=>clearTimeout(tm))}
+
+// ---------- catalog ----------
+async function loadCatalog(){
+  const j=await fetchJSON('catalog.json',{cache:'no-cache'});CAT=j;catAt=Date.now();TR={};
+  j.trips.forEach(t=>TR[t.s]=t);TR.best=Object.assign({f:[],y:'',c:''},j.best);
+}
+async function boot(){
+  $('#msgT').textContent='Загрузка…';$('#msgRetry').hidden=true;$('#msg').hidden=false;
+  try{await loadCatalog()}catch(e){$('#msgT').textContent='Не удалось загрузить сайт. Проверьте интернет.';$('#msgRetry').hidden=false;$('#msgRetry').focus();return}
+  $('#msg').hidden=true;
+  if(!history.state)history.replaceState({d:0},'',location.hash||'#home');
+  render();
+}
+$('#msgRetry').addEventListener('click',boot);
+// new trips appear without reinstalling anything: re-check the small catalog when the TV wakes the app
+document.addEventListener('visibilitychange',async()=>{
+  if(document.hidden){pauseAll();return}
+  if(!CAT||Date.now()-catAt<30*60e3)return;
+  const old=CAT.v;try{await loadCatalog()}catch(e){return}
+  if(CAT.v!==old&&!layerOpen())render();
+});
+
+// ---------- views ----------
+const view=$('#scroll');let curView='';const lastFocus={};
+const hashView=()=>(location.hash||'#home').slice(1);
+function card(t,o){o=o||{};const img=o.img||t.cv;
+  return `<button class="card f ${o.cls||''}" data-k="${esc(o.k||t.s)}" ${o.attr||''}><div class="im">${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async">`:''}${o.badge?`<b>${esc(o.badge)}</b>`:''}</div>
+  <div class="cap"><div class="t">${esc(o.title||t.t)}</div><div class="s">${esc(o.sub!=null?o.sub:[t.y,t.c].filter(Boolean).join(' · '))}</div></div></button>`}
+const tripSub=t=>[t.y,t.np?np(t.np):'',t.f.length?nf(t.f.length):''].filter(Boolean).join(' · ');
+function heroHTML(t,eyebrow,big){
+  const nfilm=t.f.length;
+  return `<section class="hero" style="height:${big?30:24}rem"><div class="bg" style="background-image:url('${esc(t.hero||t.cv)}')"></div><div class="tx">
+  <div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(t.t)}</h1><div class="place">${esc([t.y,t.p].filter(Boolean).join(' · '))}</div>
+  ${t.b?`<p class="blurb">${esc(t.b)}</p>`:''}<div class="btns">
+  ${t.np?`<button class="btn main f" data-k="h-ph-${t.s}" data-act="photos" data-s="${t.s}">▶ Фото · ${t.np}</button>`:''}
+  ${nfilm?`<button class="btn ${t.np?'':'main'} f" data-k="h-fi-${t.s}" data-act="films" data-s="${t.s}">▶ Фильмы · ${nfilm}</button>`:''}
+  ${t.np&&nfilm?`<button class="btn f" data-k="h-all-${t.s}" data-act="tripall" data-s="${t.s}">▶ Всё подряд</button>`:''}
+  ${big?`<button class="btn f" data-k="h-open-${t.s}" data-act="open" data-s="${t.s}">О поездке</button>`:''}</div></div></section>`}
+function render(){
+  const v=hashView();curView=v;
+  document.querySelectorAll('.mi').forEach(b=>b.classList.toggle('cur',b.dataset.go===(v.startsWith('t/')?'trips':v)));
+  let h='';const trips=CAT.trips;
+  if(v==='home'){
+    const t=trips[0];h+=heroHTML(t,'Последняя поездка',true);
+    if(CAT.news.length){h+=`<section class="row"><h2>Новое на сайте</h2><div class="strip">`+CAT.news.map((n,i)=>{const t=TR[n.s];if(!t)return'';
+      if(n.ep>=0&&t.f[n.ep]){const e=t.f[n.ep];return card(t,{k:'n'+i,cls:'film',img:ytThumb(e[0]),title:e[1],sub:t.t,badge:e[2],attr:`data-act="film" data-s="${t.s}" data-i="${n.ep}"`})}
+      return card(t,{k:'n'+i,sub:n.w||t.t,attr:`data-act="open" data-s="${t.s}"`})}).join('')+`</div></section>`}
+    h+=`<section class="row"><h2>Все поездки</h2><div class="strip">`+trips.map(t=>card(t,{sub:tripSub(t),attr:`data-act="open" data-s="${t.s}"`})).join('')+`</div></section>`;
+    const b=TR.best;
+    h+=`<section class="row"><h2>Смотреть подряд</h2><div class="strip">`+
+      card(b,{k:'best',cls:'wide',sub:np(b.np)+' · с музыкой',attr:`data-act="photos" data-s="best"`})+
+      card({cv:trips[trips.length>1?1:0].cv},{k:'a-all',cls:'wide',title:'Автопоказ: всё',sub:'Фото и фильмы всех поездок',attr:`data-act="auto" data-w="all"`})+
+      card({cv:b.cv},{k:'a-ph',cls:'wide',title:'Автопоказ: фото',sub:'Слайд-шоу всех поездок',attr:`data-act="auto" data-w="photo"`})+
+      card({cv:trips[0].cv},{k:'a-fi',cls:'wide',title:'Автопоказ: фильмы',sub:'Все фильмы подряд',attr:`data-act="auto" data-w="film"`})+`</div></section>`;
+  }else if(v==='trips'){
+    h+=`<div class="page"><h1>Поездки</h1><div class="place">${pl(trips.length,'поездка','поездки','поездок')} · OK — открыть</div>`;
+    const groups=[];trips.forEach(t=>{const d=t.y?t.y.slice(0,3)+'0-е':'Без даты';let g=groups.find(x=>x.d===d);if(!g)groups.push(g={d,l:[]});g.l.push(t)});
+    groups.forEach(g=>{h+=`<section class="row"><h2>${esc(g.d)}</h2><div class="grid">`+g.l.map(t=>card(t,{sub:tripSub(t),attr:`data-act="open" data-s="${t.s}"`})).join('')+`</div></section>`});
+    h+='</div>';
+  }else if(v==='photos'){
+    const l=[TR.best].concat(trips.filter(t=>t.np));
+    h+=`<div class="page"><h1>Фотографии</h1><div class="place">OK — слайд-шоу с музыкой</div><div class="grid">`+l.map(t=>card(t,{badge:'▶ '+np(t.np),sub:t.s==='best'?t.p:[t.y,t.c].filter(Boolean).join(' · '),attr:`data-act="photos" data-s="${t.s}"`})).join('')+`</div></div>`;
+  }else if(v==='films'){
+    const l=trips.filter(t=>t.f.length);
+    h+=`<div class="page"><h1>Фильмы</h1><div class="place">OK — смотреть все фильмы поездки подряд</div><div class="grid">`+l.map(t=>card(t,{badge:'▶ '+nf(t.f.length),attr:`data-act="films" data-s="${t.s}"`})).join('')+`</div></div>`;
+  }else if(v==='auto'){
+    const opt=(key,val,lab)=>`<button class="opt f ${prefs[key]===val?'on':''}" data-k="o-${key}-${val}" data-opt="${key}" data-val="${val}">${lab}</button>`;
+    h+=`<div class="setup"><div class="eyebrow">Автоматический показ</div><h1>Всё подряд, без пульта</h1>
+    <div class="og"><span class="lb">Что</span>${opt('what','all','Фото и фильмы')}${opt('what','photo','Только фото')}${opt('what','film','Только фильмы')}</div>
+    <div class="og"><span class="lb">Порядок</span>${opt('order','old','Сначала старые')}${opt('order','new','Сначала новые')}</div>
+    <div class="og"><span class="lb">Фото</span>${opt('sec','4','4 секунды')}${opt('sec','6','6 секунд')}${opt('sec','9','9 секунд')}</div>
+    <div class="og"><span class="lb">По кругу</span>${opt('rep','no','Нет')}${opt('rep','yes','Да')}</div>
+    <button class="btn main go f" data-k="auto-go" data-act="autogo">▶ Начать показ</button><span class="hint" id="autoInfo"></span>
+    <p class="hint">Во время показа: ▶ — следующий, Назад — остановить.</p></div>`;
+  }else if(v.startsWith('t/')){
+    const t=TR[v.slice(2)];if(!t){location.hash='#home';return}
+    h+=heroHTML(t,[t.c,t.np?np(t.np):'',t.f.length?nf(t.f.length):''].filter(Boolean).join(' · '),false);
+    if(t.s!=='best'&&t.np&&ALB[t.s]&&ALB[t.s].ch)h+=chaptersHTML(t);
+    if(t.f.length)h+=`<section class="row"><h2>Фильмы · ${hm(t.f.reduce((a,e)=>a+secs(e[2]),0))}</h2><div class="strip">`+t.f.map((e,i)=>card(t,{k:'f'+i,cls:'film',img:ytThumb(e[0]),title:`${i+1}. ${e[1]}`,sub:'',badge:e[2],attr:`data-act="film" data-s="${t.s}" data-i="${i}"`})).join('')+`</div></section>`;
+    if(t.np&&!ALB[t.s])loadAlbum(t.s).then(a=>{if(a.ch&&curView===v&&!layerOpen()){const k=focusKey();render();restore(k)}}).catch(()=>{});
+  }else{location.hash='#home';return}
+  view.innerHTML=h;view.scrollTop=0;
+  if(v==='auto')autoInfo();
+  restore(lastFocus[v]);
+}
+function chaptersHTML(t){let off=0;return `<section class="row"><h2>Главы</h2><div class="strip">`+ALB[t.s].ch.map((c,i)=>{const s=`<button class="btn f" data-k="ch${i}" data-act="photos" data-s="${t.s}" data-from="${off}">${esc(c[0])} · ${c[1]}</button>`;off+=c[1];return s}).join('')+`</div></section>`}
+const focusKey=()=>document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:null;
+function restore(k){let el=k&&document.querySelector(`#app [data-k="${CSS.escape(k)}"]`);
+  if(!el)el=view.querySelector('.f')||document.querySelector('.mi.cur')||document.querySelector('.mi');if(el)focusEl(el)}
+function focusEl(el){el.focus({preventScroll:true});
+  if(view.contains(el)){const s=el.closest('.strip');if(s){const r=el.getBoundingClientRect(),sr=s.getBoundingClientRect(),pad=innerWidth*.05;
+      if(r.right>sr.right-pad)s.scrollLeft+=r.right-(sr.right-pad);else if(r.left<sr.left+pad)s.scrollLeft+=r.left-(sr.left+pad)}
+    const box=el.closest('.row')||el,vr=view.getBoundingClientRect(),br=box.getBoundingClientRect();
+    if(el.getBoundingClientRect().top+view.scrollTop-vr.top<vr.height*.55)view.scrollTop=0;
+    else if(br.top<vr.top+vr.height*.04||br.bottom>vr.bottom-vr.height*.04)view.scrollTop+=br.top-vr.top-vr.height*.12;}
+  lastFocus[curView]=el.dataset.k;}
+function go(v,push){
+  if(v===hashView())return;
+  const d=(history.state&&history.state.d)||0;
+  // sections are siblings: from home we push (Back returns home), between sections we replace
+  if(push||hashView()==='home')history.pushState({d:d+1},'','#'+v);else history.replaceState({d},'','#'+v);
+  render();
+}
+window.addEventListener('popstate',()=>{if(layerOpen()){closeLayers(true);return}if(CAT)render()});
+function back(){
+  if(layerOpen()){history.back();return}
+  if(history.state&&history.state.d>0)history.back();
+  else if(hashView()!=='home'){history.replaceState({d:0},'','#home');render()}
+}
+
+// ---------- remote control: spatial focus ----------
+function cands(){return [...document.querySelectorAll('#app .f')].filter(e=>e.offsetParent!==null&&!e.disabled)}
+function move(dir){
+  const cur=document.activeElement;const all=cands();
+  if(!cur||!all.includes(cur)){if(all[0])focusEl(all[0]);return}
+  const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bs=1e9;
+  for(const e of all){if(e===cur)continue;const q=e.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2;let p,s;
+    if(dir==='right'){if(q.left<r.right-4&&x<=cx+2)continue;p=x-cx;s=Math.abs(y-cy)}
+    else if(dir==='left'){if(q.right>r.left+4&&x>=cx-2)continue;p=cx-x;s=Math.abs(y-cy)}
+    else if(dir==='down'){if(q.top<r.bottom-4)continue;p=y-cy;s=Math.abs(x-cx)}
+    else {if(q.bottom>r.top+4)continue;p=cy-y;s=Math.abs(x-cx)}
+    if(p<=0)continue;
+    // left/right stay in the same row; up/down prefer the next row, then the nearest card in it
+    const sc=dir==='left'||dir==='right'?(s>r.height*.6?1e6:0)+p+s*4:p*3+s;
+    if(sc<bs){bs=sc;best=e}}
+  if(best)focusEl(best);
+}
+function activate(el){if(!el)return;el.click()}
+document.addEventListener('click',ev=>{
+  const m=ev.target.closest('[data-go]');if(m){go(m.dataset.go);return}
+  const o=ev.target.closest('[data-opt]');if(o){prefs[o.dataset.opt]=o.dataset.val;savePrefs();
+    document.querySelectorAll(`[data-opt="${o.dataset.opt}"]`).forEach(b=>b.classList.toggle('on',b===o));autoInfo();return}
+  const a=ev.target.closest('[data-act]');if(!a)return;const s=a.dataset.s,t=TR[s];
+  switch(a.dataset.act){
+    case 'open':go('t/'+s,true);break;
+    case 'photos':run([{k:'show',t,from:+(a.dataset.from||0)}],{label:'photos'});break;
+    case 'films':run(t.f.map((e,i)=>({k:'film',t,i})));break;
+    case 'film':run(t.f.slice(+a.dataset.i).map((e,i)=>({k:'film',t,i:i+ +a.dataset.i})));break;
+    case 'tripall':run([{k:'show',t}].concat(t.f.map((e,i)=>({k:'film',t,i}))));break;
+    case 'auto':prefs.what=a.dataset.w;savePrefs();go('auto');break;
+    case 'autogo':run(autoQueue(),{auto:true});break;
+  }
+});
+// keys: short OK activates on release (a long OK belongs to the TV app's menu); held arrows are rate-limited
+let okDown=0,lastMove=0;
+const K={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};
+const isOK=e=>e.key==='Enter'||e.key==='Select'||e.keyCode===23;
+const isBack=e=>e.key==='Escape'||e.key==='Backspace'||e.key==='GoBack'||e.key==='BrowserBack'||e.keyCode===4||e.keyCode===461;
+document.addEventListener('keydown',e=>{
+  if(isOK(e)){e.preventDefault();if(!e.repeat)okDown=Date.now();return}
+  if(isBack(e)){e.preventDefault();if(!e.repeat)back();return}
+  if(layerOpen()){layerKey(e);return}
+  const d=K[e.key];if(d){e.preventDefault();const n=Date.now();if(e.repeat&&n-lastMove<110)return;lastMove=n;move(d)}
+});
+document.addEventListener('keyup',e=>{
+  if(!isOK(e))return;e.preventDefault();const held=okDown?Date.now()-okDown:0;okDown=0;
+  if(!held||held>700)return;
+  if(layerOpen()){layerOK();return}
+  activate(document.activeElement);
+});
+
+// ---------- albums (photos loaded on demand from the site's existing bundles) ----------
+const ALB={};
+function loadAlbum(s){return ALB[s]?Promise.resolve(ALB[s]):fetchJSON('a/'+s+'.json').then(a=>ALB[s]=a)}
+let PH={},phLoad=null,phSlug=null;
+function loadPhotos(s,a){
+  if(phSlug===s&&phLoad)return phLoad;
+  PH={};phSlug=s;let first;const go=(async()=>{for(const f of a.bundles){const j=await fetchJSON(f);if(phSlug!==s)return;Object.assign(PH,j);if(first){first();first=null}}})();
+  // resolves as soon as the first bundle is in; the rest keeps loading in the background
+  phLoad=new Promise((res,rej)=>{first=res;go.then(res,e=>{phLoad=null;rej(e)})});return phLoad;
+}
+function dropPhotos(){PH={};phSlug=null;phLoad=null}
+
+// ---------- playback runner: one queue for photos, films and the automatic show ----------
+const R={q:[],i:-1,opt:{},timer:0,on:false};
+function layerOpen(){return R.on||!$('#show').hidden||!$('#player').hidden||!$('#card').hidden}
+function run(q,opt){
+  q=q.filter(x=>x.k!=='film'||x.t.f[x.i]);if(!q.length){toast('Здесь пока нечего показать');return}
+  const was=layerOpen();R.q=q;R.i=-1;R.opt=opt||{};R.on=true;R.fails=0;
+  if(!was)history.pushState({d:((history.state&&history.state.d)||0)+1,ov:1},'',location.hash);
+  next();
+}
+function next(step){
+  clearTimeout(R.timer);if(!R.on)return;
+  R.i+=step||1;
+  if(R.i<0)R.i=0;
+  if(R.i>=R.q.length){if(R.opt.auto&&prefs.rep==='yes'){R.i=0}else{toast(R.opt.auto?'Показ закончен':'Конец');back();return}}
+  const it=R.q[R.i];
+  if(it.k==='card')return showCard(it);
+  if(it.k==='show')return startShow(it);
+  if(it.k==='film')return playFilm(it);
+}
+function hideLayers(except){['#show','#player','#card'].forEach(s=>{if(s!==except)$(s).hidden=true});
+  if(except!=='#show'){stopShow()}if(except!=='#player'){stopFilm()}}
+function closeLayers(){R.on=false;R.q=[];clearTimeout(R.timer);hideLayers(null);dropPhotos();
+  const ex=document.fullscreenElement;if(ex)document.exitFullscreen().catch(()=>{});
+  if(CAT){const k=lastFocus[curView];if(hashView()!==curView)render();else restore(k)}}
+function pauseAll(){if(!$('#show').hidden&&S.playing)setPlaying(false);try{if(!$('#player').hidden&&yt&&yt.pauseVideo)yt.pauseVideo()}catch(e){}}
+function layerKey(e){
+  const d=K[e.key];
+  if(!$('#show').hidden){if(d==='left'||d==='right'){e.preventDefault();if(e.repeat&&Date.now()-lastMove<300)return;lastMove=Date.now();goSlide(S.i+(d==='right'?1:-1),true)}
+    else if(d==='up'||d==='down'){e.preventDefault();if(!e.repeat)toggleMusic()}
+    else if(e.key===' '||e.key==='MediaPlayPause'){e.preventDefault();setPlaying(!S.playing)}
+    else if(e.key==='MediaTrackNext'||e.key==='MediaFastForward'){R.on&&R.q.length>1?next():goSlide(S.i+1,true)}
+    else if(e.key==='MediaTrackPrevious'||e.key==='MediaRewind'){goSlide(S.i-1,true)}
+    wake();return}
+  if(!$('#player').hidden){if((d==='left'||d==='right')&&!e.repeat){e.preventDefault();filmStep(d==='right'?1:-1)}
+    else if((d==='up'||d==='down')&&!e.repeat){e.preventDefault();toggleSound()}
+    else if(e.key===' '||e.key==='MediaPlayPause'){e.preventDefault();togglePlay()}
+    else if(e.key==='MediaTrackNext'||e.key==='MediaFastForward')filmStep(1);
+    else if(e.key==='MediaTrackPrevious'||e.key==='MediaRewind')filmStep(-1);
+    pwake();return}
+  if(!$('#card').hidden){if(d==='right'&&!e.repeat){e.preventDefault();next()}}
+}
+function layerOK(){if(!$('#show').hidden){setPlaying(!S.playing);wake()}else if(!$('#player').hidden){togglePlay();pwake()}else if(!$('#card').hidden)next()}
+function enterFull(){const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}
+
+// title card between trips in the automatic show
+function showCard(it){hideLayers('#card');const c=$('#card'),t=it.t;c.hidden=false;
+  c.querySelector('.bg').style.backgroundImage=`url('${t.hero||t.cv}')`;
+  $('#cY').textContent=[t.y,t.c].filter(Boolean).join(' · ');$('#cT').textContent=t.t;$('#cP').textContent=[t.p,it.n].filter(Boolean).join(' · ');
+  const nx=R.q[R.i+1];if(nx&&nx.k==='show')loadAlbum(nx.t.s).then(a=>loadPhotos(nx.t.s,a)).catch(()=>{});
+  R.timer=setTimeout(next,6000)}
+
+// ---------- slideshow ----------
+const S={t:null,a:null,i:0,playing:false,timer:0,front:0,hud:0};
+const imgs=[...document.querySelectorAll('#show img')],audio=$('#audio');
+const canOpus=!!audio.canPlayType('audio/webm; codecs="opus"');
+let musicOn=(()=>{try{return localStorage.getItem('tvmusic')!=='0'}catch(e){return true}})();
+async function startShow(it){
+  const t=it.t;let a;
+  if($('#card').hidden&&$('#show').hidden)toast('Загрузка фотографий…',2500);
+  try{a=await loadAlbum(t.s);if(!R.on)return;await waitFirst(t.s,a)}catch(e){toast('Не удалось загрузить фотографии');R.fails++;if(R.opt.auto&&R.fails<5)return next();return back()}
+  if(!R.on)return;hideLayers('#show');R.fails=0;
+  S.t=t;S.a=a;S.i=Math.min(it.from||0,a.slides.length-1);
+  $('#show').hidden=false;imgs.forEach(x=>{x.classList.remove('on');x.removeAttribute('src')});
+  $('#sTrip').textContent=[t.t,t.y].filter(Boolean).join(' · ');
+  if(a.music){const src=canOpus?a.music.webm:a.music.m4a;if(audio.dataset.src!==src){audio.src=src;audio.dataset.src=src}audio.currentTime=0;}
+  $('#toast').classList.remove('on');setPlaying(true);goSlide(S.i,false,true);wake();
+}
+function waitFirst(s,a){return loadPhotos(s,a).then(()=>PH[a.slides[0][0]]?0:loadPhotos(s,a))}
+function goSlide(i,manual,first){
+  const a=S.a;if(!a)return;const n=a.slides.length;
+  if(i>=n){if(manual){i=0}else{setPlaying(false);next();return}}
+  if(i<0)i=n-1;S.i=i;const sl=a.slides[i],src=PH[sl[0]];
+  clearTimeout(S.timer);
+  if(!src){// not loaded yet: wait for the background bundles, skip if it never arrives
+    if(phLoad){S.timer=setTimeout(()=>{if(PH[sl[0]])goSlide(i,manual,first);else if(!manual)goSlide(i+1)},1500)}return}
+  const nxt=imgs[S.front^1];nxt.src=src;
+  const swap=()=>{nxt.classList.add('on');imgs[S.front].classList.remove('on');S.front^=1};
+  if(nxt.decode)nxt.decode().then(swap,swap);else swap();
+  $('#sCap').textContent=[sl[1],sl[2]].filter(Boolean).join(' — ');
+  $('#sCnt').textContent=`${i+1} / ${n}`;
+  // prefetch (decode) just the next photo
+  const nx=a.slides[(i+1)%n];if(nx&&PH[nx[0]]){const im=new Image();im.src=PH[nx[0]]}
+  if(S.playing)S.timer=setTimeout(()=>goSlide(S.i+1),(+prefs.sec||6)*1000);
+}
+function setPlaying(p){S.playing=p;clearTimeout(S.timer);const st=$('#sState');st.hidden=p;st.textContent='❚❚ Пауза';
+  if(p){S.timer=setTimeout(()=>goSlide(S.i+1),(+prefs.sec||6)*1000);if(musicOn&&S.a&&S.a.music)audio.play().catch(()=>{})}else audio.pause()}
+function toggleMusic(){musicOn=!musicOn;try{localStorage.setItem('tvmusic',musicOn?'1':'0')}catch(e){}
+  if(musicOn&&S.playing&&S.a&&S.a.music)audio.play().catch(()=>{});else audio.pause();toast(musicOn?'♪ Музыка включена':'Музыка выключена',1500)}
+function wake(){const h=$('#show .hud');h.classList.remove('off');clearTimeout(S.hud);S.hud=setTimeout(()=>h.classList.add('off'),4000)}
+function stopShow(){clearTimeout(S.timer);S.playing=false;audio.pause();if(!$('#show').hidden){}imgs.forEach(x=>x.removeAttribute('src'));S.a=null}
+
+// ---------- films (YouTube embed, privacy-enhanced host) ----------
+let yt=null,ytReady=null,F={it:null,watch:0,tick:0,started:false};
+function loadYT(){return ytReady||(ytReady=new Promise((res,rej)=>{if(window.YT&&YT.Player)return res();window.onYouTubeIframeAPIReady=res;
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytReady=null;rej()};document.head.appendChild(s);setTimeout(()=>{ytReady=null;rej('timeout')},12000)}))}
+async function playFilm(it){
+  hideLayers('#player');const p=$('#player');p.hidden=false;F.it=it;F.started=false;const e=it.t.f[it.i];
+  $('#pTrip').textContent=[it.t.t,it.t.y].filter(Boolean).join(' · ');$('#pTitle').textContent=`${it.i+1}. ${e[1]}`;
+  const fq=R.q.filter(x=>x.k==='film'),fi=fq.indexOf(it);$('#pCnt').textContent=R.opt.auto?'':`${fi+1} из ${fq.length}`;
+  $('#pTime').textContent=e[2];$('#pBar').style.width='0';$('#pState').hidden=false;$('#pState').textContent='Загрузка…';pwake();
+  try{await loadYT()}catch(err){return filmFail('Нет связи с YouTube')}
+  if(F.it!==it||p.hidden)return;
+  if(!yt||!yt.loadVideoById){
+    yt=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:e[0],
+      playerVars:{autoplay:1,controls:0,rel:0,playsinline:1,fs:0,disablekb:1,iv_load_policy:3,modestbranding:1},
+      events:{onStateChange:ytState,onError:()=>filmFail('Фильм недоступен'),onReady:ev=>{try{ev.target.playVideo()}catch(x){}}}});
+  }else yt.loadVideoById(e[0]);
+  clearTimeout(F.watch);
+  // nothing playing after a few seconds: autoplay with sound may be blocked — try muted
+  F.watch=setTimeout(()=>{if(F.started||F.it!==it)return;try{yt.mute();yt.playVideo();toast('Звук выключен — нажмите ▲',4000)}catch(x){}
+    F.watch=setTimeout(()=>{if(!F.started&&F.it===it)filmFail('Фильм не запускается')},20000)},6000);
+  clearInterval(F.tick);F.tick=setInterval(()=>{try{const t=yt.getCurrentTime(),d=yt.getDuration();if(d){$('#pBar').style.width=(t/d*100)+'%';$('#pTime').textContent=`${mmss(t)} / ${mmss(d)}`}}catch(x){}},1000);
+}
+function ytState(ev){const st=ev.data;
+  if(st===1){F.started=true;R.fails=0;$('#pState').hidden=true;clearTimeout(F.watch)}
+  else if(st===2){$('#pState').hidden=false;$('#pState').textContent='❚❚ Пауза'}
+  else if(st===3){if(!F.started){$('#pState').hidden=false;$('#pState').textContent='Загрузка…'}}
+  else if(st===0){next()}}
+function filmFail(msg){clearTimeout(F.watch);toast(msg+' — дальше',3000);R.fails=(R.fails||0)+1;
+  if(R.fails>=5){toast('Не удаётся показать фильмы. Проверьте интернет.',5000);back();return}
+  clearTimeout(R.timer);R.timer=setTimeout(()=>{if(R.i<R.q.length-1||R.opt.auto)next();else back()},3000)}
+function filmStep(d){const fq=R.q;let j=R.i+d;while(j>=0&&j<fq.length&&fq[j].k==='card')j+=d;if(j<0||j>=fq.length){toast(d>0?'Это последний фильм':'Это первый фильм',1500);return}next(j-R.i)}
+function togglePlay(){try{if(yt.getPlayerState()===1)yt.pauseVideo();else yt.playVideo()}catch(e){}}
+function toggleSound(){try{if(yt.isMuted()){yt.unMute();toast('Звук включён',1500)}else{yt.mute();toast('Звук выключен',1500)}}catch(e){}}
+function pwake(){const h=$('#player .hud');h.classList.remove('off');clearTimeout(F.hud);F.hud=setTimeout(()=>h.classList.add('off'),4000)}
+function stopFilm(){clearTimeout(F.watch);clearInterval(F.tick);F.it=null;try{yt&&yt.stopVideo&&yt.stopVideo()}catch(e){}}
+
+// ---------- automatic show ----------
+function autoQueue(){
+  const ts=CAT.trips.filter(t=>t.y);const und=CAT.trips.filter(t=>!t.y);
+  const order=(prefs.order==='new'?ts:ts.slice().reverse()).concat(und);const q=[];
+  for(const t of order){const items=[];
+    if(t.np&&prefs.what!=='film')items.push({k:'show',t});
+    if(prefs.what!=='photo')t.f.forEach((e,i)=>{if(e[3])items.push({k:'film',t,i})});
+    if(items.length)q.push({k:'card',t,n:[items.some(x=>x.k==='show')?np(t.np):'',(c=>c?nf(c):'')(items.filter(x=>x.k==='film').length)].filter(Boolean).join(' · ')},...items)}
+  return q}
+function autoInfo(){const el=$('#autoInfo');if(!el)return;const q=autoQueue();
+  const s=q.reduce((a,x)=>a+(x.k==='film'?secs(x.t.f[x.i][2]):x.k==='show'?x.t.np*(+prefs.sec):6),0);
+  el.textContent=`  ${q.filter(x=>x.k==='card').length} поездок · около ${hm(s)}`}
+
+boot();
+</script>
+</body>
+</html>

@@ -188,6 +188,7 @@ html=html.replace('__DATA__',json.dumps(trips,ensure_ascii=False)).replace('__CO
 html=html.replace("const countries=new Set(TRIPS.map(t=>t.country)).size;","const countries=new Set(TRIPS.flatMap(t=>t.countries)).size;")
 open('travel.html','w').write(html)
 import webextra; webextra.make(trips,covers_data,html)
+import tvsite; tvsite.make(trips,covers_data,covers,PHOTOS,MUSIC,BEST_SHOW,_NEWS)
 def best_share_page(prefix, title, place, label, sitetitle):
     import html as _H
     from PIL import Image as _I

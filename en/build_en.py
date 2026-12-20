@@ -35,7 +35,12 @@ best['slides'] = [[s[0], tr(s[1]), tr(s[2])] + list(s[3:]) for s in best['slides
 page = page[:j] + json.dumps(best, ensure_ascii=False) + page[j + bend:]
 k = page.index('const NEWS=') + 11
 news, nend = json.JSONDecoder().raw_decode(page[k:])
-for n in news: n['trip'] = tr(n['trip']); n['what'] = tr(n['what'])
+def _news_what(w):
+    # a free-form note like '+7 новых фото Рима' may have no translation yet: don't break the whole build over it
+    if w in D or not w: return tr(w)
+    m = re.match(r'^\+(\d+) нов\w* фото', w)
+    return f'+{m.group(1)} new photos' if m else ''
+for n in news: n['trip'] = tr(n['trip']); n['what'] = _news_what(n['what'])
 page = page[:k] + json.dumps(news, ensure_ascii=False) + page[k + nend:]
 # assets live one level up
 page = re.sub(r'"(img/c/|photos/|music/)', r'"../\1', page)
@@ -180,9 +185,10 @@ page = page.replace('<html lang="ru">', '<html lang="en">')
 
 # standalone page + share pages (re-using the Russian site's head builder)
 B = webextra.BASE
-HEAD = webextra.HEAD.replace('lang="ru"', 'lang="en"').replace('content="ru_RU"', 'content="en_GB"').replace('content="Наши путешествия"', 'content="Our Travels"')
+HEAD = webextra.HEAD.replace('lang="ru"', 'lang="en"').replace('{root}manifest.webmanifest', '{root}en/manifest.webmanifest').replace('content="Путешествия"', 'content="Our Travels"').replace('content="ru_RU"', 'content="en_GB"').replace('content="Наши путешествия"', 'content="Our Travels"')
 alt = '<link rel="alternate" hreflang="ru" href="{b}/{p}">\n<link rel="alternate" hreflang="en" href="{b}/en/{p}">\n'
 os.makedirs('site/en', exist_ok=True)
+webextra.manifest('site/en/manifest.webmanifest', 'Our Travels — Olga and Vladimir Fronton', 'Our Travels', 'en', '/en/', 'Films and photo slideshows from our trips since 2003.', '../')
 # English share-preview images
 from PIL import Image as _I
 os.makedirs('site/og/en', exist_ok=True)
