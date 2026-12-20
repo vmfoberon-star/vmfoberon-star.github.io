@@ -26,6 +26,7 @@
 <link rel="canonical" href="https://vmfoberon-star.github.io/">
 <title>Наши путешествия</title>
 <script>(function(){try{var u=navigator.userAgent||"",q=location.search;if(/[?&]lite=0/.test(q)){localStorage.setItem("lite","0")}if(/[?&]lite=1/.test(q)){localStorage.setItem("lite","1")}var s=localStorage.getItem("lite");var tv=/SmartTV|SMART-TV|Tizen|Web0S|webOS|NetCast|HbbTV|BRAVIA|VIDAA|Hisense|Android TV|GoogleTV|AFT[A-Z]|CrKey|Opera TV|TV Safari|Viera|Philips|Roku|PlayStation|Xbox/i.test(u);if(s==="1"||(s!=="0"&&tv))document.documentElement.classList.add("lite")}catch(e){}})();</script>
+<script>/* 20.12.2026: on a TV (no mouse/touch, e.g. the Google TV app) open the remote-control page /tv/; ?full=1 = keep the regular site */(function(){try{var q=location.search;if(/[?&]full=1/.test(q))localStorage.setItem("tvhome","0");if(/[?&]tv=1/.test(q))localStorage.setItem("tvhome","1");var f=localStorage.getItem("tvhome");var tvdev=/Android TV|GoogleTV|Google TV|BRAVIA|AFT[A-Z]|CrKey|SmartTV|SMART-TV|Web0S|webOS|Tizen/i.test(navigator.userAgent)||(matchMedia("(any-pointer: none)").matches&&!navigator.maxTouchPoints);if(f==="1"||(f!=="0"&&tvdev))location.replace("/tv/")}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Oswald:wght@400;500;600&family=Golos+Text:wght@400;500&display=swap">
 <style>
@@ -452,6 +453,7 @@ html.lite .bar{background:var(--ink)}html.lite .show .bg{display:none}html.lite 
       <button class="btn ghost" id="bestOpen" type="button">★ Лучшие кадры</button>
       <button class="btn ghost" id="bestShareBtn" type="button" title="Отправить ссылку на «Лучшие кадры»">⤴ Отправить</button>
       <button class="btn ghost wa" data-wa="site" type="button" title="Отправить ссылку на сайт в WhatsApp">WhatsApp</button>
+      <a class="btn ghost" id="tvLink" href="/tv/" onclick="try{if(!navigator.maxTouchPoints&&!matchMedia('(pointer: fine)').matches)localStorage.setItem('tvhome','1')}catch(e){}">📺 Для телевизора</a>
       <button class="btn ghost" id="tvOpen" type="button" style="display:none">📺 На телевизоре</button>
     </div>
     <div class="dots" id="dots"></div>
