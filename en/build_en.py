@@ -97,7 +97,7 @@ UI = [
  ("${prev-y-1===1?'год':pl(prev-y-1,'год','года','лет')} без больших поездок на сайте", "${prev-y-1===1?'A year':pl(prev-y-1,'year','years','years')} without big trips on the site"),
  ('<a href="#stats">Цифры</a><a href="#timeline">Лента</a>', '<a href="#stats">Numbers</a><a href="#timeline">Timeline</a>'),
 
- ('📺 На телевизоре', '📺 On the TV'), ('<div class="eyebrow">Режим для телевизора</div>', '<div class="eyebrow">TV mode</div>'),
+ ('📺 На телевизоре', '📺 On the TV'), ('📺 Для телевизора', '📺 TV version'), ('<div class="eyebrow">Режим для телевизора</div>', '<div class="eyebrow">TV mode</div>'),
  ('<h2 id="tvH">Смотреть всё подряд</h2>', '<h2 id="tvH">Watch everything</h2>'),
  ('Все слайд-шоу и фильмы по очереди, на весь экран, с заставкой перед каждой поездкой. Удобно включить на телевизоре или большом мониторе и смотреть всей семьёй.',
   'All the slideshows and films one after another, full screen, with a title card before each trip. Put it on the TV or a big monitor and watch together with the family.'),
