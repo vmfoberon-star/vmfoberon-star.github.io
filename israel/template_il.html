@@ -231,6 +231,9 @@ function img(src,alt){const i=el('img');i.loading='lazy';i.alt=alt||'';i.src=src
 (()=>{const sec=$('#r-guests');if(!sec)return;const grid=sec.querySelector('.grid');const cards=[...grid.children],used=new Set(),sv=id=>(D.trips.find(t=>t.id===id)||{s:''}).s;
  for(const [name,ids] of IL.guests){const cs=ids.map(id=>{let c=cards.find(x=>x.dataset.id===id);if(c&&['gh24','ralli','ein22'].includes(id)){const o=c;c=o.cloneNode(true);c.onclick=o.onclick}else if(!c){const o=document.querySelector('#regions .card[data-id="'+id+'"]');if(o){c=o.cloneNode(true);c.onclick=o.onclick}}return c}).filter(Boolean).sort((a,b)=>sv(b.dataset.id).localeCompare(sv(a.dataset.id)));if(!cs.length)continue;cs.forEach(c=>used.add(c));
   const w=el('div','gsub');w.append(el('h3','gh2',name));const g=el('div','grid');cs.forEach(c=>g.append(c));w.append(g);grid.before(w)}
+ // trips of other regions that are also shown here (also:'guests' in data_il.py), e.g. Eilat 2007 — in South and with friends
+ D.trips.filter(t=>t.also==='guests'&&!cards.some(x=>x.dataset.id===t.id)).forEach(t=>{const o=document.querySelector('#regions .card[data-id="'+t.id+'"]');if(o){const c=o.cloneNode(true);c.onclick=o.onclick;grid.append(c)}});
+ [...grid.children].sort((a,b)=>sv(b.dataset.id).localeCompare(sv(a.dataset.id))).forEach(c=>grid.append(c));
  const w=el('div','gsub');w.append(el('h3','gh2',IL.gOther));grid.before(w);w.append(grid);if(!grid.children.length)w.remove()})();
 // concerts: grouped (music salon / other), by year, with date
 (()=>{const L=$('#clist');const isS=c=>/салон|salon/i.test(c[1]);
