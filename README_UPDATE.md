@@ -34,3 +34,9 @@ Family videos (1FamilyCronicles, 1Home Video) are NEVER added to the public Isra
   In the slideshow ◀▶ photos, OK pause, ▲ music; in films ◀▶ previous/next film, OK pause, ▲ sound.
 - Installable site: `manifest.webmanifest` (/ and /en/), icons 192/512/maskable come from webextra.py — "Add to Home screen" on phones,
   "Install" in Chrome/Edge on computers.
+
+## Offline copy for an external drive
+`python3 tools/make_offline.py ../vmfoberon-star.github.io "<out>/Наши путешествия"` — copy of the published site that opens by
+double-click on index.html without internet (photos, slideshows, music, Israel, /tv/); films (YouTube) and the map need internet.
+Data .json files become .json.js scripts read by offline.js, because browsers block fetch() from disk. Pack into zip parts ≤370 MB
+that are each extracted into the same folder.
